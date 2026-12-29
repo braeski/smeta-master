@@ -1,0 +1,3712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>СметаМастер — Сметы, КП в PDF, Договор и Акт за 2 минуты</title>
+  
+  <meta name="theme-color" content="#1e3a5f" />
+  <style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --primary: #1e3a5f;
+  --primary-hover: #152b47;
+  --accent: #f59e0b;
+  --accent-hover: #d97706;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --danger: #dc2626;
+  --success: #059669;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.topbar {
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+}
+
+.topbar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-select {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+  max-width: 240px;
+}
+.project-select option { color: #0f172a; }
+
+.license-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+.license-pill.demo { background: #fef3c7; color: #92400e; }
+.license-pill.active { background: #d1fae5; color: #065f46; }
+
+/* Tabs */
+.tabs-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+}
+
+.tabs-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  padding: 13px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab-btn:hover { color: var(--primary); }
+.tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--accent);
+}
+
+/* Main container */
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 18px 20px 60px;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s, transform 0.05s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-accent { background: var(--accent); color: #0f172a; }
+.btn-accent:hover { background: var(--accent-hover); }
+.btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-outline:hover { background: var(--surface-alt); }
+.btn-ghost-white { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.2); }
+.btn-ghost-white:hover { background: rgba(255,255,255,0.2); }
+.btn-danger-outline { background: #fff; color: var(--danger); border-color: #fecaca; }
+.btn-danger-outline:hover { background: #fef2f2; }
+.btn-sm { padding: 6px 10px; font-size: 12px; }
+
+/* Quickstart bar */
+.quickstart-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow);
+}
+.quickstart-left, .quickstart-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.qs-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+.qs-select {
+  width: auto !important;
+  min-width: 220px;
+  max-width: 320px;
+  padding: 6px 10px !important;
+  font-size: 13px !important;
+}
+
+/* Quantity stepper */
+.qty-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.qty-wrap input[type="number"] {
+  min-width: 54px;
+  text-align: center;
+  padding: 5px 4px;
+  -moz-appearance: textfield;
+}
+.qty-wrap input[type="number"]::-webkit-outer-spin-button,
+.qty-wrap input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.qty-step {
+  width: 24px;
+  height: 28px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--primary);
+  font-weight: 800;
+  border-radius: 6px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+.qty-step:hover { background: #e2e8f0; }
+
+.star-btn {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+.star-btn:hover { color: var(--accent); background: #fffbeb; }
+
+/* Contract / Act switch */
+.doc-switch {
+  display: inline-flex;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+}
+.doc-switch-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.doc-switch-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Cards & Grid */
+.builder-grid {
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 18px;
+  align-items: start;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Forms */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field.span-2 { grid-column: span 2; }
+.field.span-3 { grid-column: span 3; }
+
+label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  font-size: 13.5px;
+  font-family: inherit;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+}
+
+/* Sections & Line items */
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.section-header {
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.section-name-input {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--primary);
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  padding: 4px 6px !important;
+  flex: 1;
+}
+.section-name-input:focus {
+  background: #fff !important;
+  border-color: var(--border) !important;
+}
+
+.section-subtotal {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.items-table th {
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: #fcfdff;
+}
+.items-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+.items-table input, .items-table select {
+  padding: 5px 7px;
+  font-size: 13px;
+}
+.col-qty { width: 126px; }
+.col-unit { width: 68px; }
+.col-price { width: 92px; }
+.col-type { width: 90px; }
+.col-sum { width: 94px; text-align: right; font-weight: 700; white-space: nowrap; }
+.col-del { width: 58px; text-align: center; white-space: nowrap; }
+
+.del-btn {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.del-btn:hover { color: var(--danger); background: #fee2e2; }
+
+.section-footer {
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fcfdff;
+}
+
+/* Catalog Sidebar */
+.sidebar-sticky {
+  position: sticky;
+  top: 74px;
+}
+
+.prof-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.prof-pill {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.prof-pill.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.prof-pill .pro-tag {
+  font-size: 10px;
+  background: var(--accent);
+  color: #0f172a;
+  padding: 1px 4px;
+  border-radius: 4px;
+  margin-left: 3px;
+}
+
+.catalog-list {
+  max-height: 410px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.cat-group-title {
+  background: #f1f5f9;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  position: sticky;
+  top: 0;
+}
+
+.cat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 12.5px;
+}
+.cat-item:hover { background: #f8fafc; }
+.cat-item-info { flex: 1; }
+.cat-item-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.cat-add-btn {
+  border: none;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.cat-add-btn:hover { background: var(--primary); color: #fff; }
+
+/* Totals Box */
+.totals-card {
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.totals-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+.totals-grand {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 10px;
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+.totals-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Preview Document (A4 look on screen) */
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  background: var(--surface);
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.doc-sheet-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.doc-page {
+  position: relative;
+  width: 210mm;
+  min-height: 270mm;
+  background: #fff;
+  color: #0f172a;
+  padding: 16mm 15mm;
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.14);
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 12.5px;
+}
+
+.doc-watermark {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-32deg);
+  font-size: 42px;
+  font-weight: 800;
+  color: rgba(220, 38, 38, 0.11);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+  letter-spacing: 0.08em;
+}
+
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--primary);
+  margin-bottom: 16px;
+}
+
+.doc-brand { display: flex; align-items: center; gap: 12px; }
+.doc-logo { width: 54px; height: 54px; object-fit: contain; border-radius: 8px; }
+.doc-logo-placeholder {
+  width: 48px; height: 48px; border-radius: 10px;
+  background: var(--primary); color: #fff;
+  display: grid; place-items: center; font-weight: 800; font-size: 18px;
+}
+.doc-company { font-size: 16px; font-weight: 800; color: var(--primary); }
+.doc-subtitle { font-size: 11.5px; color: #475569; margin-top: 2px; }
+.doc-contacts { text-align: right; font-size: 11.5px; color: #334155; line-height: 1.5; }
+
+.doc-title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.doc-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent-hover); }
+.doc-title { margin: 2px 0 0; font-size: 18px; color: #0f172a; }
+.doc-meta { text-align: right; font-size: 12px; color: #334155; }
+
+.doc-client-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-size: 12px;
+}
+.doc-label { color: #64748b; }
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 11.5px;
+}
+.doc-table th {
+  background: var(--primary);
+  color: #fff;
+  padding: 7px 8px;
+  text-align: left;
+  font-weight: 600;
+}
+.doc-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.doc-table .c-num { width: 28px; text-align: center; }
+.doc-table .c-unit { width: 46px; text-align: center; }
+.doc-table .c-qty { width: 52px; text-align: right; }
+.doc-table .c-price { width: 78px; text-align: right; white-space: nowrap; }
+.doc-table .c-sum { width: 88px; text-align: right; font-weight: 600; white-space: nowrap; }
+.doc-sec-row td {
+  background: #f1f5f9;
+  font-weight: 700;
+  color: var(--primary);
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.doc-tag-mat {
+  display: inline-block;
+  font-size: 9.5px;
+  background: #fef3c7;
+  color: #92400e;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+
+.doc-summary-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+.doc-notes {
+  background: #f8fafc;
+  border-left: 3px solid var(--accent);
+  padding: 10px 12px;
+  font-size: 11.5px;
+  color: #334155;
+}
+.doc-notes-title { font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+.doc-notes p { margin: 0 0 6px; }
+.doc-validity { font-size: 11px; color: #475569; margin-bottom: 0 !important; }
+
+.doc-totals {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.doc-total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 12px;
+  color: #334155;
+}
+.doc-discount { color: var(--success); font-weight: 600; }
+.doc-total-grand {
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px solid var(--primary);
+  margin-top: 6px;
+  padding-top: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.doc-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 28px;
+  font-size: 11.5px;
+}
+.doc-sig-title { font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+.doc-sig-name { color: #475569; margin-bottom: 18px; }
+.doc-sig-line { color: #94a3b8; }
+
+.doc-demo-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 10.5px;
+  color: #dc2626;
+  border-top: 1px dashed #fca5a5;
+  padding-top: 8px;
+}
+
+/* Contract styles */
+.contract-page { font-family: "Times New Roman", Georgia, serif; font-size: 13px; line-height: 1.48; }
+.contract-title { text-align: center; font-size: 16px; margin: 0 0 8px; }
+.contract-subbar { display: flex; justify-content: space-between; margin-bottom: 14px; font-weight: 600; }
+.contract-page h3 { font-size: 13.5px; margin: 14px 0 6px; color: #0f172a; }
+.contract-page p { text-align: justify; margin: 0 0 8px; }
+.contract-req-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.contract-req-table td { border: 1px solid #cbd5e1; padding: 10px; font-size: 12px; line-height: 1.5; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+}
+.modal-title { margin: 0 0 6px; font-size: 19px; color: var(--primary); }
+.modal-sub { margin: 0 0 16px; font-size: 13.5px; color: var(--text-muted); }
+.tier-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.tier-box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 12px;
+  background: #f8fafc;
+}
+.tier-box.pro { border-color: var(--accent); background: #fffbeb; }
+.tier-box strong { display: block; font-size: 13.5px; color: var(--primary); margin-bottom: 4px; }
+
+.alert-err { color: var(--danger); font-size: 13px; margin-top: 8px; font-weight: 600; }
+.alert-ok { color: var(--success); font-size: 13px; margin-top: 8px; font-weight: 600; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #0f172a;
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 200;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .builder-grid { grid-template-columns: 1fr; }
+  .sidebar-sticky { position: static; }
+  .doc-page { width: 100%; min-height: auto; padding: 18px; }
+}
+@media (max-width: 680px) {
+  .form-grid, .form-grid-2, .doc-summary-grid, .doc-signatures, .tier-compare { grid-template-columns: 1fr; }
+  .field.span-2, .field.span-3 { grid-column: span 1; }
+  .qs-select { width: 100% !important; max-width: none; }
+
+  /* Mobile card layout for estimate line items (no awkward horizontal scroll on job site) */
+  .items-table thead { display: none; }
+  .items-table, .items-table tbody, .items-table tr, .items-table td { display: block; width: 100%; }
+  .items-table tr[data-item-row] {
+    border-bottom: 2px solid var(--border);
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #fff;
+  }
+  .items-table tr[data-item-row] td {
+    padding: 0;
+    border: none;
+    width: auto !important;
+    text-align: left !important;
+  }
+  .items-table tr[data-item-row] td:first-child { grid-column: span 2; }
+  .items-table tr[data-item-row] td.col-sum {
+    font-size: 15px;
+    color: var(--primary);
+    align-self: center;
+  }
+  .items-table tr[data-item-row] td.col-del {
+    text-align: right !important;
+    align-self: center;
+  }
+  .qty-step { width: 34px; height: 34px; font-size: 16px; }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .topbar,
+  .tabs-bar,
+  .preview-toolbar,
+  .modal-backdrop,
+  .toast,
+  .no-print {
+    display: none !important;
+  }
+
+  .container {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .tab-panel {
+    display: none !important;
+  }
+
+  .tab-panel.print-target {
+    display: block !important;
+  }
+
+  .doc-sheet-wrap {
+    display: block !important;
+  }
+
+  .doc-page {
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  .doc-table th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .doc-sec-row td,
+  .doc-client-box,
+  .doc-notes,
+  .doc-tag-mat,
+  .doc-logo-placeholder {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  tr, .doc-summary-grid, .doc-signatures {
+    page-break-inside: avoid;
+  }
+}
+
+</style>
+  
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">СМ</div>
+        <div>
+          <div class="brand-name">СметаМастер</div>
+          <div class="brand-sub">12 профессий · PDF · Договор · Акт · Без подписок</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <select id="projectSelect" class="project-select" title="Выбрать смету"></select>
+        <button id="newProjectBtn" class="btn btn-ghost-white btn-sm">+ Новая</button>
+        <button id="dupProjectBtn" class="btn btn-ghost-white btn-sm" title="Дублировать текущую смету">Копия</button>
+        <button id="licenseBadgeBtn" class="license-pill demo">🔓 Демо · Активировать</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs-bar">
+    <div class="tabs-inner">
+      <button class="tab-btn active" data-tab="builder">1. Конструктор сметы</button>
+      <button class="tab-btn" data-tab="pdf">2. PDF-Смета / КП</button>
+      <button class="tab-btn" data-tab="contract">3. Договор и Акт</button>
+      <button class="tab-btn" data-tab="profile">4. Мои реквизиты и бэкап</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: BUILDER -->
+    <section id="tab-builder" class="tab-panel active">
+      <!-- Quick start bar for masters on job site -->
+      <div class="quickstart-bar">
+        <div class="quickstart-left">
+          <span class="qs-label">⚡ Быстрый старт на объекте:</span>
+          <select id="quickTemplateSelect" class="qs-select"></select>
+          <button id="loadTemplateBtn" class="btn btn-accent btn-sm">Загрузить шаблон</button>
+        </div>
+        <div class="quickstart-right">
+          <span class="qs-label">Цены сметы:</span>
+          <button class="btn btn-outline btn-sm" data-price-scale="0.9">−10%</button>
+          <button class="btn btn-outline btn-sm" data-price-scale="1.1">+10%</button>
+          <button class="btn btn-outline btn-sm" data-price-scale="1.2">+20%</button>
+        </div>
+      </div>
+
+      <div class="builder-grid">
+        <!-- Left column: Project details + sections -->
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Данные объекта и заказчика</h2>
+              <button id="deleteProjectBtn" class="btn btn-danger-outline btn-sm">Удалить смету</button>
+            </div>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="projTitle">Название сметы / объекта</label>
+                <input id="projTitle" type="text" placeholder="Например: Электромонтаж 2-комн. квартиры" />
+              </div>
+              <div class="field">
+                <label for="projNumber">Номер сметы</label>
+                <input id="projNumber" type="text" />
+              </div>
+              <div class="field">
+                <label for="projClientName">ФИО заказчика</label>
+                <input id="projClientName" type="text" placeholder="Иванов Сергей Петрович" />
+              </div>
+              <div class="field">
+                <label for="projClientPhone">Телефон заказчика</label>
+                <input id="projClientPhone" type="text" placeholder="+7 (999) 000-00-00" />
+              </div>
+              <div class="field">
+                <label for="projDate">Дата составления</label>
+                <input id="projDate" type="date" />
+              </div>
+              <div class="field span-2">
+                <label for="projClientAddress">Адрес объекта</label>
+                <input id="projClientAddress" type="text" placeholder="г. Москва, ул. Пушкина, д. 5, кв. 12" />
+              </div>
+              <div class="field">
+                <label for="projWorkDays">Срок работ (дней)</label>
+                <input id="projWorkDays" type="number" min="1" value="14" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Sections container -->
+          <div id="sectionsContainer"></div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+            <button id="addSectionBtn" class="btn btn-outline">+ Добавить раздел / комнату</button>
+          </div>
+
+          <!-- Discounts & Notes -->
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Скидка, наценка и примечания к КП</h2>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="projMarkup">Наценка / сложность (%)</label>
+                <input id="projMarkup" type="number" min="0" max="200" step="1" value="0" />
+              </div>
+              <div class="field">
+                <label for="projDiscount">Скидка клиенту (%)</label>
+                <input id="projDiscount" type="number" min="0" max="90" step="1" value="0" />
+              </div>
+              <div class="field">
+                <label for="projValidDays">Срок действия КП (дней)</label>
+                <input id="projValidDays" type="number" min="1" max="365" value="14" />
+              </div>
+              <div class="field span-3">
+                <label for="projNotes">Примечание внизу PDF-сметы</label>
+                <textarea id="projNotes" rows="2" placeholder="Условия оплаты, вывоз мусора, сроки..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Totals + Quick Catalog -->
+        <aside class="sidebar-sticky">
+          <div class="totals-card">
+            <div class="totals-row">
+              <span>Работы:</span>
+              <strong id="sumWorks">0 ₽</strong>
+            </div>
+            <div class="totals-row">
+              <span>Материалы:</span>
+              <strong id="sumMaterials">0 ₽</strong>
+            </div>
+            <div class="totals-row" id="rowDiscount" style="display:none; color:#6ee7b7;">
+              <span>Скидка:</span>
+              <strong id="sumDiscount">0 ₽</strong>
+            </div>
+            <div class="totals-grand">
+              <span>ИТОГО:</span>
+              <span id="sumGrand">0 ₽</span>
+            </div>
+            <div class="totals-actions">
+              <button id="quickPdfBtn" class="btn btn-accent">📄 PDF-Смета</button>
+              <button id="quickContractBtn" class="btn btn-ghost-white">📝 Договор / Акт</button>
+              <button id="copyMessengerBtn" class="btn btn-ghost-white btn-sm">💬 В WhatsApp / TG</button>
+              <button id="copyShoppingBtn" class="btn btn-ghost-white btn-sm">🛒 Список закупки</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head" style="margin-bottom:10px;">
+              <h3 class="card-title">Быстрый прайс (клик → в смету)</h3>
+            </div>
+
+            <div class="prof-pills" id="profPills"></div>
+
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <input id="catalogSearch" type="text" placeholder="Поиск работы или материала..." />
+            </div>
+
+            <div class="field" style="margin-bottom:10px;">
+              <label for="targetSectionSelect">Добавлять в раздел:</label>
+              <select id="targetSectionSelect"></select>
+            </div>
+
+            <div class="catalog-list" id="catalogList"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: PDF PREVIEW -->
+    <section id="tab-pdf" class="tab-panel">
+      <div class="preview-toolbar no-print">
+        <div>
+          <strong>Предпросмотр PDF-сметы (A4)</strong>
+          <div style="font-size:12px; color:#64748b;">Нажмите «Скачать PDF / Печать» и выберите «Сохранить как PDF»</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="printPdfBtn" class="btn btn-accent">🖨️ Скачать PDF / Печать</button>
+          <button id="pdfCopyWaBtn" class="btn btn-outline">💬 Текст для WhatsApp / TG</button>
+          <button id="pdfActivateHintBtn" class="btn btn-outline" style="display:none;">🔓 Убрать водяной знак</button>
+        </div>
+      </div>
+      <div class="doc-sheet-wrap" id="pdfPreviewWrap"></div>
+    </section>
+
+    <!-- TAB 3: CONTRACT & ACT PREVIEW -->
+    <section id="tab-contract" class="tab-panel">
+      <div class="preview-toolbar no-print">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div class="doc-switch">
+            <button id="modeContractBtn" class="doc-switch-btn active">Договор подряда</button>
+            <button id="modeActBtn" class="doc-switch-btn">Акт сдачи-приёмки</button>
+          </div>
+          <div style="font-size:12px; color:#64748b;">
+            № <strong id="contractNumLabel"></strong> · сумма прописью и реквизиты подставлены автоматически
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="downloadDocBtn" class="btn btn-primary">📥 Скачать Word (.doc)</button>
+          <button id="printContractBtn" class="btn btn-accent">🖨️ Сохранить PDF / Печать</button>
+        </div>
+      </div>
+      <div class="doc-sheet-wrap" id="contractPreviewWrap"></div>
+    </section>
+
+    <!-- TAB 4: PROFILE & BACKUP -->
+    <section id="tab-profile" class="tab-panel">
+      <div class="builder-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Ваши реквизиты и брендинг (подставляются в PDF, Договор и Акт)</h2>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="profCompany">ФИО / Название ИП или компании</label>
+              <input id="profCompany" type="text" />
+            </div>
+            <div class="field">
+              <label for="profSubtitle">Слоган / специализация под названием</label>
+              <input id="profSubtitle" type="text" />
+            </div>
+            <div class="field">
+              <label for="profPhone">Телефон</label>
+              <input id="profPhone" type="text" />
+            </div>
+            <div class="field">
+              <label for="profEmail">Email / Telegram / Сайт</label>
+              <input id="profEmail" type="text" />
+            </div>
+            <div class="field">
+              <label for="profCity">Город</label>
+              <input id="profCity" type="text" />
+            </div>
+            <div class="field">
+              <label for="profInn">ИНН</label>
+              <input id="profInn" type="text" />
+            </div>
+            <div class="field">
+              <label for="profOgrn">ОГРН / ОГРНИП</label>
+              <input id="profOgrn" type="text" />
+            </div>
+            <div class="field">
+              <label for="profAddress">Адрес регистрации / офиса</label>
+              <input id="profAddress" type="text" />
+            </div>
+            <div class="field span-2">
+              <label for="profBank">Банковские реквизиты (для договора)</label>
+              <input id="profBank" type="text" />
+            </div>
+            <div class="field">
+              <label for="profWarranty">Гарантия на работы (месяцев)</label>
+              <input id="profWarranty" type="number" min="0" max="120" />
+            </div>
+            <div class="field">
+              <label for="profPrepay">Предоплата по договору (%)</label>
+              <input id="profPrepay" type="number" min="0" max="100" />
+            </div>
+            <div class="field span-2">
+              <label for="profLogoInput">Логотип компании (PNG/JPG, хранится локально)</label>
+              <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <input id="profLogoInput" type="file" accept="image/*" style="max-width:280px;" />
+                <button id="clearLogoBtn" class="btn btn-outline btn-sm">Удалить логотип</button>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <button id="saveProfileBtn" class="btn btn-primary">💾 Сохранить реквизиты</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Резервная копия данных</h3>
+            </div>
+            <p style="font-size:13px; color:#475569; margin-top:0;">
+              Все ваши сметы, личный прайс и реквизиты хранятся прямо на устройстве — программа работает даже без интернета.
+              Чтобы перенести данные на другой компьютер или телефон, сохраните файл резервной копии.
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button id="exportBackupBtn" class="btn btn-outline">📤 Скачать резервную копию (.json)</button>
+              <label class="btn btn-outline" style="cursor:pointer;">
+                📥 Загрузить резервную копию (.json)
+                <input id="importBackupInput" type="file" accept=".json" style="display:none;" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- License Activation Modal -->
+  <div id="licenseModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="modal-title">Активация СметаМастер</h3>
+      <p class="modal-sub" id="licenseModalSub">
+        Офлайн-лицензия навсегда, без ежемесячных подписок. Ключ именной — привязывается к вашему ФИО / ИП.
+      </p>
+
+      <div class="tier-compare">
+        <div class="tier-box">
+          <strong>БАЗА — 1 490 ₽</strong>
+          • PDF без водяного знака<br/>
+          • Договор и Акт (.doc)<br/>
+          • 4 базовые профессии<br/>
+          • Навсегда, без подписок
+        </div>
+        <div class="tier-box pro">
+          <strong>PRO — 2 990 ₽</strong>
+          • Всё из тарифа База<br/>
+          • Все 12 профессий + шаблоны<br/>
+          • Безлимит смет и личный прайс<br/>
+          • Бесплатные обновления баз
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:10px;">
+        <label for="licOwnerInput">ФИО или название ИП (точно как при покупке)</label>
+        <input id="licOwnerInput" type="text" placeholder="Например: ИП Иванов Алексей Сергеевич" />
+      </div>
+      <div class="field" style="margin-bottom:12px;">
+        <label for="licKeyInput">Ключ активации</label>
+        <input id="licKeyInput" type="text" placeholder="SM-PRO-XXXX-XXXX-XXXX" />
+      </div>
+
+      <div id="licMessage"></div>
+
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button id="activateBtn" class="btn btn-accent" style="flex:1;">Активировать</button>
+        <button id="closeModalBtn" class="btn btn-outline">Закрыть</button>
+      </div>
+      <div id="deactivateWrap" style="margin-top:10px; display:none; text-align:right;">
+        <button id="deactivateBtn" class="btn btn-danger-outline btn-sm">Сбросить лицензию на этом устройстве</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+(function() {
+// === js/catalogs.js ===
+// Профессиональные базы расценок для СметаМастер (12 профессий + быстрые шаблоны объектов)
+const PROFESSIONS = [
+  {
+    id: 'remont',
+    name: 'Ремонт квартир под ключ',
+    shortName: 'Ремонт квартир',
+    icon: '🏠',
+    tier: 'BASE',
+    description: 'Демонтаж, стены, полы, плитка, малярка, двери и черновые материалы',
+    categories: [
+      {
+        name: 'Демонтажные работы',
+        items: [
+          { name: 'Снятие старых обоев', unit: 'м²', price: 180, type: 'work' },
+          { name: 'Демонтаж ламината / линолеума', unit: 'м²', price: 220, type: 'work' },
+          { name: 'Демонтаж керамической плитки со стен/пола', unit: 'м²', price: 480, type: 'work' },
+          { name: 'Демонтаж межкомнатной двери с коробкой', unit: 'шт', price: 1200, type: 'work' },
+          { name: 'Демонтаж перегородки (ГКЛ / пеноблок)', unit: 'м²', price: 650, type: 'work' },
+          { name: 'Вынос и погрузка строительного мусора', unit: 'меш.', price: 120, type: 'work' }
+        ]
+      },
+      {
+        name: 'Стены и малярные работы',
+        items: [
+          { name: 'Грунтование стен (за 1 слой)', unit: 'м²', price: 90, type: 'work' },
+          { name: 'Штукатурка стен по маякам (гипсовая)', unit: 'м²', price: 750, type: 'work' },
+          { name: 'Шпаклёвка стен под обои (2 слоя + шлифовка)', unit: 'м²', price: 520, type: 'work' },
+          { name: 'Шпаклёвка стен под покраску (со стеклохолстом)', unit: 'м²', price: 890, type: 'work' },
+          { name: 'Поклейка флизелиновых / виниловых обоев', unit: 'м²', price: 420, type: 'work' },
+          { name: 'Покраска стен водоэмульсионной краской (2 слоя)', unit: 'м²', price: 380, type: 'work' },
+          { name: 'Монтаж перегородки из ГКЛ на каркасе (2 слоя)', unit: 'м²', price: 1450, type: 'work' },
+          { name: 'Монтаж откосов дверных / оконных с покраской', unit: 'м.п.', price: 950, type: 'work' }
+        ]
+      },
+      {
+        name: 'Полы',
+        items: [
+          { name: 'Устройство наливного пола (выравнивание)', unit: 'м²', price: 550, type: 'work' },
+          { name: 'Устройство цементно-песчаной стяжки по маякам', unit: 'м²', price: 850, type: 'work' },
+          { name: 'Укладка ламината (прямая) на подложку', unit: 'м²', price: 490, type: 'work' },
+          { name: 'Укладка кварцвинила (SPC / клеевой)', unit: 'м²', price: 680, type: 'work' },
+          { name: 'Монтаж напольного плинтуса (ПВХ / МДФ)', unit: 'м.п.', price: 320, type: 'work' }
+        ]
+      },
+      {
+        name: 'Плиточные работы (санузел / кухня)',
+        items: [
+          { name: 'Гидроизоляция пола и мокрых зон (2 слоя)', unit: 'м²', price: 420, type: 'work' },
+          { name: 'Укладка керамогранита (60×60 / 60×120)', unit: 'м²', price: 2400, type: 'work' },
+          { name: 'Укладка керамической плитки (стандарт)', unit: 'м²', price: 1850, type: 'work' },
+          { name: 'Запил плитки под 45° (наружный угол)', unit: 'м.п.', price: 1400, type: 'work' },
+          { name: 'Затирка швов цементная / эпоксидная', unit: 'м²', price: 380, type: 'work' },
+          { name: 'Отверстие в керамограните под розетку / трубу', unit: 'шт', price: 550, type: 'work' }
+        ]
+      },
+      {
+        name: 'Черновые материалы (ориентир)',
+        items: [
+          { name: 'Штукатурка гипсовая (мешок 30 кг)', unit: 'меш.', price: 620, type: 'material' },
+          { name: 'Грунтовка глубокого проникновения (10 л)', unit: 'кан.', price: 950, type: 'material' },
+          { name: 'Шпаклёвка финишная полимерная (20 кг)', unit: 'меш.', price: 1150, type: 'material' },
+          { name: 'Клей плиточный усиленный для керамогранита (25 кг)', unit: 'меш.', price: 890, type: 'material' },
+          { name: 'Наливной пол самовыравнивающийся (20 кг)', unit: 'меш.', price: 580, type: 'material' },
+          { name: 'Расходники (маяки, уголки, плёнка, скотч, буры)', unit: 'компл.', price: 4500, type: 'material' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'elektrika',
+    name: 'Электромонтажные работы (ЭОМ)',
+    shortName: 'Электрика',
+    icon: '⚡',
+    tier: 'BASE',
+    description: 'Штробление, прокладка кабеля, сборка щита, розетки, освещение и материалы',
+    categories: [
+      {
+        name: 'Штробление и прокладка кабеля',
+        items: [
+          { name: 'Штробление стен в газобетоне / гипсе (с пылесосом)', unit: 'м.п.', price: 260, type: 'work' },
+          { name: 'Штробление стен в кирпиче (с пылесосом)', unit: 'м.п.', price: 380, type: 'work' },
+          { name: 'Штробление стен в бетоне (с пылесосом)', unit: 'м.п.', price: 550, type: 'work' },
+          { name: 'Прокладка кабеля ВВГнг-LS (до 3×2.5) в гофре / штробе', unit: 'м.п.', price: 160, type: 'work' },
+          { name: 'Прокладка слаботочного кабеля (UTP / TV)', unit: 'м.п.', price: 130, type: 'work' },
+          { name: 'Монтаж и расключение распределительной коробки', unit: 'шт', price: 850, type: 'work' }
+        ]
+      },
+      {
+        name: 'Точки, розетки, выключатели',
+        items: [
+          { name: 'Высверливание и вмазка подрозетника (кирпич/газобетон)', unit: 'точка', price: 450, type: 'work' },
+          { name: 'Высверливание и вмазка подрозетника (бетон)', unit: 'точка', price: 690, type: 'work' },
+          { name: 'Установка и подключение розетки / выключателя (чистовая)', unit: 'шт', price: 350, type: 'work' },
+          { name: 'Установка проходного / перекрёстного выключателя', unit: 'шт', price: 500, type: 'work' },
+          { name: 'Подключение варочной панели / духового шкафа', unit: 'шт', price: 1800, type: 'work' }
+        ]
+      },
+      {
+        name: 'Электрощит и автоматика',
+        items: [
+          { name: 'Монтаж встраиваемого электрощита (24–36 модулей) с нишей', unit: 'шт', price: 5500, type: 'work' },
+          { name: 'Сборка и расключение электрощита (за 1 модуль)', unit: 'мод.', price: 450, type: 'work' },
+          { name: 'Установка и подключение реле напряжения / УЗО / дифавтомата', unit: 'шт', price: 950, type: 'work' },
+          { name: 'Пусконаладка, прозвонка линий и маркировка щита', unit: 'компл.', price: 2500, type: 'work' }
+        ]
+      },
+      {
+        name: 'Освещение',
+        items: [
+          { name: 'Вывод кабеля под светильник / бра', unit: 'точка', price: 450, type: 'work' },
+          { name: 'Установка точечного светильника', unit: 'шт', price: 450, type: 'work' },
+          { name: 'Сборка и монтаж люстры', unit: 'шт', price: 1500, type: 'work' },
+          { name: 'Монтаж светодиодной ленты в профиле с блоком питания', unit: 'м.п.', price: 950, type: 'work' }
+        ]
+      },
+      {
+        name: 'Материалы (ЭОМ)',
+        items: [
+          { name: 'Кабель ВВГнг(А)-LS 3×2.5 ГОСТ', unit: 'м.п.', price: 135, type: 'material' },
+          { name: 'Кабель ВВГнг(А)-LS 3×1.5 ГОСТ', unit: 'м.п.', price: 88, type: 'material' },
+          { name: 'Гофра ПВХ d20 с протяжкой + клипсы', unit: 'м.п.', price: 28, type: 'material' },
+          { name: 'Подрозетник глубокий 68×60 мм', unit: 'шт', price: 45, type: 'material' },
+          { name: 'Автоматический выключатель 1P (10А/16А)', unit: 'шт', price: 390, type: 'material' },
+          { name: 'УЗО / Дифавтомат 30мА', unit: 'шт', price: 2650, type: 'material' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'santehnika',
+    name: 'Сантехника и отопление',
+    shortName: 'Сантехника',
+    icon: '🔧',
+    tier: 'BASE',
+    description: 'Разводка водоснабжения, коллекторный узел, инсталляция, отопление, чистовая сантехника',
+    categories: [
+      {
+        name: 'Черновая сантехника и разводка',
+        items: [
+          { name: 'Монтаж точки водоснабжения (ХВС/ГВС + канализация)', unit: 'точка', price: 3200, type: 'work' },
+          { name: 'Сборка коллекторного узла ввода (фильтры, редукторы, коллекторы)', unit: 'узел', price: 18500, type: 'work' },
+          { name: 'Монтаж системы защиты от протечек (Нептун / Аквасторож)', unit: 'компл.', price: 4500, type: 'work' },
+          { name: 'Монтаж рамы инсталляции подвесного унитаза', unit: 'шт', price: 5500, type: 'work' },
+          { name: 'Штробление стен под трубы (с пылесосом)', unit: 'м.п.', price: 550, type: 'work' },
+          { name: 'Опрессовка системы водоснабжения', unit: 'компл.', price: 2000, type: 'work' }
+        ]
+      },
+      {
+        name: 'Чистовая сантехника',
+        items: [
+          { name: 'Установка и подключение ванны (акрил / сталь)', unit: 'шт', price: 4500, type: 'work' },
+          { name: 'Установка подвесного унитаза с кнопкой смыва', unit: 'шт', price: 3200, type: 'work' },
+          { name: 'Установка тумбы с раковиной и сифоном', unit: 'шт', price: 3500, type: 'work' },
+          { name: 'Установка смесителя / душевой системы', unit: 'шт', price: 1900, type: 'work' },
+          { name: 'Установка и подключение полотенцесушителя', unit: 'шт', price: 3800, type: 'work' },
+          { name: 'Подключение стиральной / посудомоечной машины', unit: 'шт', price: 1500, type: 'work' }
+        ]
+      },
+      {
+        name: 'Отопление и тёплый пол',
+        items: [
+          { name: 'Замена / монтаж радиатора отопления с переделкой выводов', unit: 'шт', price: 5500, type: 'work' },
+          { name: 'Укладка водяного тёплого пола (утеплитель + труба)', unit: 'м²', price: 1150, type: 'work' },
+          { name: 'Монтаж и обвязка котла отопления (настенный)', unit: 'шт', price: 14000, type: 'work' }
+        ]
+      },
+      {
+        name: 'Материалы (сантехника)',
+        items: [
+          { name: 'Труба сшитый полиэтилен PEX-a d16', unit: 'м.п.', price: 185, type: 'material' },
+          { name: 'Комплект фитингов, кранов и коллекторов (ориентир)', unit: 'компл.', price: 16500, type: 'material' },
+          { name: 'Трубы канализационные ПП d50 / d110 + отводы', unit: 'компл.', price: 3400, type: 'material' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'okna',
+    name: 'Окна, двери и балконы',
+    shortName: 'Окна / Балконы',
+    icon: '🪟',
+    tier: 'BASE',
+    description: 'Монтаж ПВХ-окон, откосы, подоконники, остекление и утепление балконов, двери',
+    categories: [
+      {
+        name: 'Окна ПВХ и откосы',
+        items: [
+          { name: 'Демонтаж старого оконного блока', unit: 'шт', price: 1200, type: 'work' },
+          { name: 'Монтаж окна ПВХ по ГОСТ (с паро-/гидроизоляцией)', unit: 'м²', price: 2400, type: 'work' },
+          { name: 'Установка подоконника ПВХ / Danke / Crystallit', unit: 'м.п.', price: 1100, type: 'work' },
+          { name: 'Монтаж тёплых откосов из сэндвич-панелей', unit: 'м.п.', price: 950, type: 'work' },
+          { name: 'Установка отлива наружного с шумоизоляцией', unit: 'м.п.', price: 650, type: 'work' },
+          { name: 'Регулировка фурнитуры и замена уплотнителя', unit: 'створ.', price: 900, type: 'work' }
+        ]
+      },
+      {
+        name: 'Балконы и двери',
+        items: [
+          { name: 'Утепление балкона Пеноплексом 50 мм + пенофол', unit: 'м²', price: 950, type: 'work' },
+          { name: 'Обшивка стен балкона ламинатом / вагонкой / ПВХ', unit: 'м²', price: 1250, type: 'work' },
+          { name: 'Установка межкомнатной двери (коробка, петли, замок, наличники)', unit: 'шт', price: 4500, type: 'work' },
+          { name: 'Установка входной металлической двери', unit: 'шт', price: 5500, type: 'work' }
+        ]
+      },
+      {
+        name: 'Комплектующие (ориентир)',
+        items: [
+          { name: 'Окно ПВХ 2-створчатое (профиль 70 мм, 2-кам. стеклопакет)', unit: 'шт', price: 18500, type: 'material' },
+          { name: 'Москитная сетка рамочная с креплениями', unit: 'шт', price: 1400, type: 'material' },
+          { name: 'Монтажный комплект (пена, ленты, анкерные пластины)', unit: 'компл.', price: 1800, type: 'material' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'mebel',
+    name: 'Мебель и кухни на заказ',
+    shortName: 'Мебель / Кухни',
+    icon: '🪑',
+    tier: 'PRO',
+    description: 'Замер, раскрой ЛДСП/МДФ, фасады, столешница, фурнитура, доставка и монтаж',
+    categories: [
+      {
+        name: 'Изготовление корпуса и фасадов',
+        items: [
+          { name: 'Замер помещения и 3D-проект мебели', unit: 'усл.', price: 3000, type: 'work' },
+          { name: 'Корпус ЛДСП Egger 16 мм с кромкой ПВХ 2 мм (раскрой/присадка)', unit: 'м.п.', price: 14500, type: 'material' },
+          { name: 'Фасады МДФ в плёнке ПВХ / пластике', unit: 'м²', price: 9800, type: 'material' },
+          { name: 'Фасады МДФ эмаль (матовая / глянец)', unit: 'м²', price: 16500, type: 'material' },
+          { name: 'Столешница влагостойкая 38 мм HPL с еврозапилом', unit: 'м.п.', price: 8900, type: 'material' }
+        ]
+      },
+      {
+        name: 'Фурнитура и комплектующие',
+        items: [
+          { name: 'Петли с доводчиком (Blum / Boyard / Hettich)', unit: 'шт', price: 650, type: 'material' },
+          { name: 'Выдвижной ящик с доводчиком полного выдвижения', unit: 'шт', price: 4200, type: 'material' },
+          { name: 'Подъёмный механизм верхнего шкафа (газлифт / Aventos)', unit: 'компл.', price: 8500, type: 'material' },
+          { name: 'Сушка для посуды нержавеющая + поддон', unit: 'шт', price: 3200, type: 'material' },
+          { name: 'Подсветка рабочей зоны LED в врезном профиле', unit: 'м.п.', price: 2400, type: 'material' }
+        ]
+      },
+      {
+        name: 'Доставка и монтаж',
+        items: [
+          { name: 'Доставка и подъём комплекта мебели', unit: 'усл.', price: 4500, type: 'work' },
+          { name: 'Сборка и установка кухонного гарнитура', unit: 'м.п.', price: 5500, type: 'work' },
+          { name: 'Вырез в столешнице под мойку / варочную панель с герметизацией', unit: 'шт', price: 1800, type: 'work' },
+          { name: 'Навеска и регулировка фасадов встроенной техники', unit: 'шт', price: 1500, type: 'work' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'potolki',
+    name: 'Натяжные потолки',
+    shortName: 'Потолки',
+    icon: '✨',
+    tier: 'PRO',
+    description: 'Полотно ПВХ/ткань, теневой и парящий профиль, световые линии, ниши под карнизы',
+    categories: [
+      {
+        name: 'Полотна и профили',
+        items: [
+          { name: 'Полотно ПВХ матовое / сатин (MSD Premium / BAUF) с монтажом', unit: 'м²', price: 690, type: 'work' },
+          { name: 'Профиль стеновой алюминиевый + маскировочная лента', unit: 'м.п.', price: 320, type: 'work' },
+          { name: 'Теневой профиль EuroKRAAB (с монтажом)', unit: 'м.п.', price: 1450, type: 'work' },
+          { name: 'Парящий профиль с LED-подсветкой', unit: 'м.п.', price: 1850, type: 'work' },
+          { name: 'Обработка дополнительного угла (свыше 4-х)', unit: 'шт', price: 250, type: 'work' },
+          { name: 'Обвод трубы отопления', unit: 'шт', price: 450, type: 'work' }
+        ]
+      },
+      {
+        name: 'Освещение и карнизы',
+        items: [
+          { name: 'Монтаж закладной и установка точечного светильника', unit: 'шт', price: 650, type: 'work' },
+          { name: 'Монтаж закладной под люстру', unit: 'шт', price: 950, type: 'work' },
+          { name: 'Ниша под скрытый карниз ПК-15 (алюминиевый)', unit: 'м.п.', price: 2400, type: 'work' },
+          { name: 'Световая линия шириной 30–50 мм с лентой и блоком', unit: 'м.п.', price: 3200, type: 'work' },
+          { name: 'Работа по керамограниту (сверление)', unit: 'м.п.', price: 550, type: 'work' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'stroyka',
+    name: 'Строительство домов и фундамент',
+    shortName: 'Стройка / Дома',
+    icon: '🏡',
+    tier: 'PRO',
+    description: 'Фундамент, кладка газобетона, каркасные стены, перекрытия, черновая коробка',
+    categories: [
+      {
+        name: 'Фундамент и земляные работы',
+        items: [
+          { name: 'Разметка осей, выемка грунта и песчано-гравийная подушка', unit: 'м³', price: 2800, type: 'work' },
+          { name: 'Монтаж опалубки, армирование и заливка ленточного фундамента', unit: 'м³', price: 7500, type: 'work' },
+          { name: 'Устройство монолитной плиты (под ключ по работам)', unit: 'м²', price: 4200, type: 'work' },
+          { name: 'Монтаж винтовых / ЖБ свай с оголовками', unit: 'шт', price: 5800, type: 'work' }
+        ]
+      },
+      {
+        name: 'Стены и перекрытия',
+        items: [
+          { name: 'Кладка стен из газобетона / пеноблока с армированием', unit: 'м³', price: 4800, type: 'work' },
+          { name: 'Устройство монолитного армопояса', unit: 'м.п.', price: 1650, type: 'work' },
+          { name: 'Сборка силового каркаса стен из сухой строганой доски', unit: 'м²', price: 2200, type: 'work' },
+          { name: 'Утепление каркаса базальтовой ватой 200 мм + пароизоляция', unit: 'м²', price: 950, type: 'work' }
+        ]
+      },
+      {
+        name: 'Основные материалы (ориентир)',
+        items: [
+          { name: 'Бетон товарный М300 (с доставкой миксером)', unit: 'м³', price: 6900, type: 'material' },
+          { name: 'Газобетонный блок D400 / D500', unit: 'м³', price: 7800, type: 'material' },
+          { name: 'Доска сухая строганая камерной сушки 45×195', unit: 'м³', price: 28500, type: 'material' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'krovlya',
+    name: 'Кровля и фасады',
+    shortName: 'Кровля / Фасад',
+    icon: '🏗️',
+    tier: 'PRO',
+    description: 'Стропильная система, металлочерепица, мягкая кровля, водосточка, утепление и сайдинг',
+    categories: [
+      {
+        name: 'Кровельные работы',
+        items: [
+          { name: 'Монтаж стропильной системы (мауэрлат, стропила, обработка)', unit: 'м²', price: 1150, type: 'work' },
+          { name: 'Укладка гидроизоляции, контробрешётки и обрешётки', unit: 'м²', price: 550, type: 'work' },
+          { name: 'Монтаж металлочерепицы / профнастила', unit: 'м²', price: 890, type: 'work' },
+          { name: 'Монтаж гибкой (битумной) черепицы с ОСП и подкладкой', unit: 'м²', price: 1350, type: 'work' },
+          { name: 'Утепление кровли минватой 200 мм + пароизоляция', unit: 'м²', price: 850, type: 'work' },
+          { name: 'Монтаж водосточной системы (желоба + трубы)', unit: 'м.п.', price: 750, type: 'work' },
+          { name: 'Подшивка свесов кровли софитами', unit: 'м.п.', price: 850, type: 'work' }
+        ]
+      },
+      {
+        name: 'Фасадные работы',
+        items: [
+          { name: 'Утепление фасада минватой / ППС + базовый армирующий слой', unit: 'м²', price: 1650, type: 'work' },
+          { name: 'Нанесение декоративной штукатурки («Короед» / «Шуба»)', unit: 'м²', price: 950, type: 'work' },
+          { name: 'Монтаж сайдинга / фасадных панелей / имитации бруса', unit: 'м²', price: 1250, type: 'work' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'zabory',
+    name: 'Заборы, ворота, навесы и сварка',
+    shortName: 'Заборы / Навесы',
+    icon: '🚧',
+    tier: 'PRO',
+    description: 'Заборы из профлиста и евроштакетника, откатные ворота, навесы из поликарбоната',
+    categories: [
+      {
+        name: 'Заборы и ворота',
+        items: [
+          { name: 'Монтаж забора из профнастила (h=2.0м, 2 лаги, столбы) — работа', unit: 'м.п.', price: 1450, type: 'work' },
+          { name: 'Монтаж забора из евроштакетника (шахматка) — работа', unit: 'м.п.', price: 1950, type: 'work' },
+          { name: 'Бурение и бетонирование столба (глубина 1.2 м)', unit: 'шт', price: 1400, type: 'work' },
+          { name: 'Изготовление и монтаж откатных ворот (проём 4 м) с автоматикой', unit: 'компл.', price: 48000, type: 'work' },
+          { name: 'Изготовление и установка калитки с замком', unit: 'шт', price: 9500, type: 'work' }
+        ]
+      },
+      {
+        name: 'Навесы и металлоконструкции',
+        items: [
+          { name: 'Изготовление и монтаж навеса для авто (фермы + поликарбонат)', unit: 'м²', price: 5400, type: 'work' },
+          { name: 'Покраска металлокаркаса грунт-эмалью в 2 слоя', unit: 'м²', price: 450, type: 'work' }
+        ]
+      },
+      {
+        name: 'Металл и материалы (ориентир)',
+        items: [
+          { name: 'Профнастил С8 / С20 (0.45 мм, RAL) 2 м', unit: 'лист', price: 1180, type: 'material' },
+          { name: 'Труба профильная 60×60×2 (столб 3 м)', unit: 'шт', price: 1350, type: 'material' },
+          { name: 'Труба профильная 40×20×1.5 (лага)', unit: 'м.п.', price: 210, type: 'material' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'klimat',
+    name: 'Кондиционеры и вентиляция',
+    shortName: 'Кондиционеры',
+    icon: '❄️',
+    tier: 'PRO',
+    description: 'Монтаж сплит-систем, закладка трассы в 2 этапа, штробление, чистка и заправка',
+    categories: [
+      {
+        name: 'Монтаж и трассы',
+        items: [
+          { name: 'Стандартный монтаж сплит-системы (07–12 BTU, трасса до 3 м)', unit: 'компл.', price: 12500, type: 'work' },
+          { name: 'Монтаж в 2 этапа: закладка трассы на стадии ремонта', unit: 'этап', price: 7500, type: 'work' },
+          { name: 'Монтаж в 2 этапа: навеска блоков и пусконаладка', unit: 'этап', price: 6500, type: 'work' },
+          { name: 'Дополнительная фреоновая трасса (свыше 3 м)', unit: 'м.п.', price: 1800, type: 'work' },
+          { name: 'Штробление стены под трассу кондиционера (бетон/кирпич)', unit: 'м.п.', price: 1400, type: 'work' },
+          { name: 'Установка дренажной помпы (отвод в канализацию)', unit: 'шт', price: 3500, type: 'work' }
+        ]
+      },
+      {
+        name: 'Обслуживание и материалы',
+        items: [
+          { name: 'Комплексная чистка и антибактериальная обработка сплит-системы', unit: 'шт', price: 3500, type: 'work' },
+          { name: 'Дозаправка фреоном R410A / R32 (за 100 г)', unit: '100г', price: 650, type: 'material' },
+          { name: 'Кронштейны усиленные + виброопоры', unit: 'компл.', price: 1600, type: 'material' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'slabotochka',
+    name: 'Видеонаблюдение и слаботочка',
+    shortName: 'Видеонаблюдение',
+    icon: '📹',
+    tier: 'PRO',
+    description: 'IP-камеры, видеорегистраторы, домофония, СКУД, Wi-Fi сети, настройка на телефон',
+    categories: [
+      {
+        name: 'Монтаж и настройка',
+        items: [
+          { name: 'Монтаж и подключение IP-камеры (внутренняя / уличная до 3.5 м)', unit: 'шт', price: 2800, type: 'work' },
+          { name: 'Прокладка кабеля UTP (витая пара) в гофре / кабель-канале', unit: 'м.п.', price: 150, type: 'work' },
+          { name: 'Установка и настройка видеорегистратора NVR + жёсткий диск', unit: 'шт', price: 3500, type: 'work' },
+          { name: 'Настройка удалённого просмотра на смартфон (iOS / Android)', unit: 'усл.', price: 1500, type: 'work' },
+          { name: 'Установка и подключение видеодомофона / электромагнитного замка', unit: 'компл.', price: 6500, type: 'work' }
+        ]
+      },
+      {
+        name: 'Оборудование (ориентир)',
+        items: [
+          { name: 'Уличная IP-камера 4 Мп с ИК-подсветкой и PoE', unit: 'шт', price: 6200, type: 'material' },
+          { name: 'Видеорегистратор 8-канальный PoE + HDD 2 ТБ', unit: 'компл.', price: 19500, type: 'material' },
+          { name: 'Кабель UTP Cat5e уличный медь + разъёмы RJ-45 + коробки', unit: 'м.п.', price: 85, type: 'material' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'avto',
+    name: 'Автосервис и детейлинг (Заказ-наряд)',
+    shortName: 'Автосервис',
+    icon: '🚗',
+    tier: 'PRO',
+    description: 'ТО, ходовая, диагностика, полировка, химчистка и запчасти/расходники',
+    categories: [
+      {
+        name: 'ТО и слесарные работы',
+        items: [
+          { name: 'Компьютерная диагностика электронных систем', unit: 'усл.', price: 1500, type: 'work' },
+          { name: 'Замена масла в ДВС и масляного фильтра', unit: 'усл.', price: 1200, type: 'work' },
+          { name: 'Замена воздушного и салонного фильтров', unit: 'компл.', price: 800, type: 'work' },
+          { name: 'Замена тормозных колодок (ось) + обслуживание суппортов', unit: 'ось', price: 2400, type: 'work' },
+          { name: 'Замена тормозных дисков и колодок (ось)', unit: 'ось', price: 3800, type: 'work' },
+          { name: 'Диагностика ходовой части на подъёмнике', unit: 'усл.', price: 1000, type: 'work' },
+          { name: 'Сход-развал 3D (две оси)', unit: 'усл.', price: 2800, type: 'work' }
+        ]
+      },
+      {
+        name: 'Детейлинг',
+        items: [
+          { name: 'Восстановительная полировка кузова (2–3 этапа)', unit: 'усл.', price: 16000, type: 'work' },
+          { name: 'Нанесение керамического покрытия (2 слоя)', unit: 'усл.', price: 14000, type: 'work' },
+          { name: 'Полная химчистка салона с разбором', unit: 'усл.', price: 12000, type: 'work' }
+        ]
+      },
+      {
+        name: 'Запчасти и расходники',
+        items: [
+          { name: 'Масло моторное синтетическое 5W-30 / 5W-40 (1 л)', unit: 'л', price: 1350, type: 'material' },
+          { name: 'Фильтр масляный', unit: 'шт', price: 850, type: 'material' },
+          { name: 'Комплект тормозных колодок', unit: 'компл.', price: 4200, type: 'material' },
+          { name: 'Расходные материалы (очиститель, смазка направляющих)', unit: 'компл.', price: 650, type: 'material' }
+        ]
+      }
+    ]
+  }
+];
+
+// Готовые типовые сметы-шаблоны (загружаются в 1 клик на объекте!)
+const QUICK_TEMPLATES = [
+  {
+    id: 'tpl_elektrika_1k',
+    name: '⚡ Электрика 1-комн. квартиры (под ключ)',
+    professionId: 'elektrika',
+    workDays: 5,
+    title: 'Электромонтаж 1-комнатной квартиры (38 м²)',
+    sections: [
+      {
+        name: 'Черновой электромонтаж и штробление',
+        items: [
+          { name: 'Штробление стен в газобетоне / гипсе (с пылесосом)', unit: 'м.п.', qty: 45, price: 260, type: 'work' },
+          { name: 'Прокладка кабеля ВВГнг-LS (до 3×2.5) в гофре / штробе', unit: 'м.п.', qty: 220, price: 160, type: 'work' },
+          { name: 'Высверливание и вмазка подрозетника (кирпич/газобетон)', unit: 'точка', qty: 28, price: 450, type: 'work' },
+          { name: 'Монтаж и расключение распределительной коробки', unit: 'шт', qty: 6, price: 850, type: 'work' },
+          { name: 'Вывод кабеля под светильник / бра', unit: 'точка', qty: 10, price: 450, type: 'work' }
+        ]
+      },
+      {
+        name: 'Электрощит и пусконаладка',
+        items: [
+          { name: 'Монтаж встраиваемого электрощита (24–36 модулей) с нишей', unit: 'шт', qty: 1, price: 5500, type: 'work' },
+          { name: 'Сборка и расключение электрощита (за 1 модуль)', unit: 'мод.', qty: 18, price: 450, type: 'work' },
+          { name: 'Пусконаладка, прозвонка линий и маркировка щита', unit: 'компл.', qty: 1, price: 2500, type: 'work' }
+        ]
+      },
+      {
+        name: 'Материалы (ориентир)',
+        items: [
+          { name: 'Кабель ВВГнг(А)-LS 3×2.5 ГОСТ', unit: 'м.п.', qty: 140, price: 135, type: 'material' },
+          { name: 'Кабель ВВГнг(А)-LS 3×1.5 ГОСТ', unit: 'м.п.', qty: 90, price: 88, type: 'material' },
+          { name: 'Гофра ПВХ d20 с протяжкой + клипсы', unit: 'м.п.', qty: 180, price: 28, type: 'material' },
+          { name: 'Подрозетник глубокий 68×60 мм', unit: 'шт', qty: 28, price: 45, type: 'material' },
+          { name: 'Автоматический выключатель 1P (10А/16А)', unit: 'шт', qty: 10, price: 390, type: 'material' },
+          { name: 'УЗО / Дифавтомат 30мА', unit: 'шт', qty: 2, price: 2650, type: 'material' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'tpl_vanna',
+    name: '🏠 Санузел под ключ (4 м²)',
+    professionId: 'remont',
+    workDays: 14,
+    title: 'Ремонт санузла под ключ (4 м²)',
+    sections: [
+      {
+        name: 'Подготовка и плиточные работы',
+        items: [
+          { name: 'Демонтаж керамической плитки со стен/пола', unit: 'м²', qty: 22, price: 480, type: 'work' },
+          { name: 'Штукатурка стен по маякам (гипсовая)', unit: 'м²', qty: 18, price: 750, type: 'work' },
+          { name: 'Гидроизоляция пола и мокрых зон (2 слоя)', unit: 'м²', qty: 12, price: 420, type: 'work' },
+          { name: 'Укладка керамогранита (60×60 / 60×120)', unit: 'м²', qty: 22, price: 2400, type: 'work' },
+          { name: 'Запил плитки под 45° (наружный угол)', unit: 'м.п.', qty: 5, price: 1400, type: 'work' },
+          { name: 'Затирка швов цементная / эпоксидная', unit: 'м²', qty: 22, price: 380, type: 'work' },
+          { name: 'Отверстие в керамограните под розетку / трубу', unit: 'шт', qty: 8, price: 550, type: 'work' }
+        ]
+      },
+      {
+        name: 'Сантехника (санузел)',
+        items: [
+          { name: 'Монтаж точки водоснабжения (ХВС/ГВС + канализация)', unit: 'точка', qty: 5, price: 3200, type: 'work' },
+          { name: 'Монтаж рамы инсталляции подвесного унитаза', unit: 'шт', qty: 1, price: 5500, type: 'work' },
+          { name: 'Установка и подключение ванны (акрил / сталь)', unit: 'шт', qty: 1, price: 4500, type: 'work' },
+          { name: 'Установка тумбы с раковиной и сифоном', unit: 'шт', qty: 1, price: 3500, type: 'work' },
+          { name: 'Установка смесителя / душевой системы', unit: 'шт', qty: 2, price: 1900, type: 'work' }
+        ]
+      },
+      {
+        name: 'Черновые материалы (ориентир)',
+        items: [
+          { name: 'Клей плиточный усиленный для керамогранита (25 кг)', unit: 'меш.', qty: 8, price: 890, type: 'material' },
+          { name: 'Грунтовка глубокого проникновения (10 л)', unit: 'кан.', qty: 1, price: 950, type: 'material' },
+          { name: 'Расходники (маяки, уголки, плёнка, скотч, буры)', unit: 'компл.', qty: 1, price: 4500, type: 'material' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'tpl_santeh_uzel',
+    name: '🔧 Черновая сантехника квартиры (коллектор)',
+    professionId: 'santehnika',
+    workDays: 4,
+    title: 'Черновая разводка сантехники (коллекторный узел)',
+    sections: [
+      {
+        name: 'Монтажные работы',
+        items: [
+          { name: 'Сборка коллекторного узла ввода (фильтры, редукторы, коллекторы)', unit: 'узел', qty: 1, price: 18500, type: 'work' },
+          { name: 'Монтаж точки водоснабжения (ХВС/ГВС + канализация)', unit: 'точка', qty: 7, price: 3200, type: 'work' },
+          { name: 'Монтаж рамы инсталляции подвесного унитаза', unit: 'шт', qty: 1, price: 5500, type: 'work' },
+          { name: 'Монтаж системы защиты от протечек (Нептун / Аквасторож)', unit: 'компл.', qty: 1, price: 4500, type: 'work' },
+          { name: 'Опрессовка системы водоснабжения', unit: 'компл.', qty: 1, price: 2000, type: 'work' }
+        ]
+      },
+      {
+        name: 'Материалы (ориентир)',
+        items: [
+          { name: 'Труба сшитый полиэтилен PEX-a d16', unit: 'м.п.', qty: 45, price: 185, type: 'material' },
+          { name: 'Комплект фитингов, кранов и коллекторов (ориентир)', unit: 'компл.', qty: 1, price: 16500, type: 'material' },
+          { name: 'Трубы канализационные ПП d50 / d110 + отводы', unit: 'компл.', qty: 1, price: 3400, type: 'material' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'tpl_kuhnya',
+    name: '🪑 Кухня на заказ (3.2 м.п.)',
+    professionId: 'mebel',
+    workDays: 21,
+    title: 'Изготовление и монтаж кухонного гарнитура (3.2 м.п.)',
+    sections: [
+      {
+        name: 'Изготовление и фурнитура',
+        items: [
+          { name: 'Замер помещения и 3D-проект мебели', unit: 'усл.', qty: 1, price: 3000, type: 'work' },
+          { name: 'Корпус ЛДСП Egger 16 мм с кромкой ПВХ 2 мм (раскрой/присадка)', unit: 'м.п.', qty: 3.2, price: 14500, type: 'material' },
+          { name: 'Фасады МДФ в плёнке ПВХ / пластике', unit: 'м²', qty: 6.5, price: 9800, type: 'material' },
+          { name: 'Столешница влагостойкая 38 мм HPL с еврозапилом', unit: 'м.п.', qty: 3.2, price: 8900, type: 'material' },
+          { name: 'Петли с доводчиком (Blum / Boyard / Hettich)', unit: 'шт', qty: 16, price: 650, type: 'material' },
+          { name: 'Выдвижной ящик с доводчиком полного выдвижения', unit: 'шт', qty: 4, price: 4200, type: 'material' },
+          { name: 'Подсветка рабочей зоны LED в врезном профиле', unit: 'м.п.', qty: 3, price: 2400, type: 'material' }
+        ]
+      },
+      {
+        name: 'Доставка и монтаж',
+        items: [
+          { name: 'Доставка и подъём комплекта мебели', unit: 'усл.', qty: 1, price: 4500, type: 'work' },
+          { name: 'Сборка и установка кухонного гарнитура', unit: 'м.п.', qty: 3.2, price: 5500, type: 'work' },
+          { name: 'Вырез в столешнице под мойку / варочную панель с герметизацией', unit: 'шт', qty: 2, price: 1800, type: 'work' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'tpl_potolok',
+    name: '✨ Натяжной потолок (квартира 40 м²)',
+    professionId: 'potolki',
+    workDays: 2,
+    title: 'Монтаж натяжных потолков (40 м² + свет + ниша)',
+    sections: [
+      {
+        name: 'Потолки и освещение',
+        items: [
+          { name: 'Полотно ПВХ матовое / сатин (MSD Premium / BAUF) с монтажом', unit: 'м²', qty: 40, price: 690, type: 'work' },
+          { name: 'Теневой профиль EuroKRAAB (с монтажом)', unit: 'м.п.', qty: 38, price: 1450, type: 'work' },
+          { name: 'Монтаж закладной и установка точечного светильника', unit: 'шт', qty: 14, price: 650, type: 'work' },
+          { name: 'Ниша под скрытый карниз ПК-15 (алюминиевый)', unit: 'м.п.', qty: 6, price: 2400, type: 'work' },
+          { name: 'Обвод трубы отопления', unit: 'шт', qty: 3, price: 450, type: 'work' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'tpl_zabor',
+    name: '🚧 Забор из профлиста (30 м.п. + калитка)',
+    professionId: 'zabory',
+    workDays: 3,
+    title: 'Установка забора из профнастила 30 м.п. (h=2.0 м)',
+    sections: [
+      {
+        name: 'Монтажные работы',
+        items: [
+          { name: 'Монтаж забора из профнастила (h=2.0м, 2 лаги, столбы) — работа', unit: 'м.п.', qty: 30, price: 1450, type: 'work' },
+          { name: 'Бурение и бетонирование столба (глубина 1.2 м)', unit: 'шт', qty: 13, price: 1400, type: 'work' },
+          { name: 'Изготовление и установка калитки с замком', unit: 'шт', qty: 1, price: 9500, type: 'work' }
+        ]
+      },
+      {
+        name: 'Материалы (ориентир)',
+        items: [
+          { name: 'Профнастил С8 / С20 (0.45 мм, RAL) 2 м', unit: 'лист', qty: 28, price: 1180, type: 'material' },
+          { name: 'Труба профильная 60×60×2 (столб 3 м)', unit: 'шт', qty: 13, price: 1350, type: 'material' },
+          { name: 'Труба профильная 40×20×1.5 (лага)', unit: 'м.п.', qty: 60, price: 210, type: 'material' }
+        ]
+      }
+    ]
+  }
+];
+function getProfessionById(id) {
+  return PROFESSIONS.find((p) => p.id === id) || PROFESSIONS[0];
+}
+
+
+// === js/storage.js ===
+// Локальное хранилище СметаМастер (localStorage + экспорт/импорт резервной копии JSON)
+
+const KEYS = {
+  PROFILE: 'smetamaster_profile_v1',
+  PROJECTS: 'smetamaster_projects_v1',
+  ACTIVE_ID: 'smetamaster_active_project_v1',
+  CUSTOM_ITEMS: 'smetamaster_custom_items_v1'
+};
+function getDefaultProfile() {
+  return {
+    companyName: 'ИП Иванов Алексей Сергеевич',
+    subtitle: 'Ремонт и отделка под ключ · Гарантия по договору',
+    phone: '+7 (999) 123-45-67',
+    email: 'master@example.ru',
+    city: 'г. Москва',
+    inn: '771234567890',
+    ogrn: '321774600123456',
+    address: 'г. Москва, ул. Примерная, д. 10',
+    bankDetails: 'Р/с 40802810000000001234 в АО «ТБанк», БИК 044525974',
+    warrantyMonths: 12,
+    prepaymentPercent: 30,
+    logoDataUrl: ''
+  };
+}
+function loadProfile() {
+  try {
+    const raw = localStorage.getItem(KEYS.PROFILE);
+    if (!raw) return getDefaultProfile();
+    return { ...getDefaultProfile(), ...JSON.parse(raw) };
+  } catch {
+    return getDefaultProfile();
+  }
+}
+function saveProfile(profile) {
+  localStorage.setItem(KEYS.PROFILE, JSON.stringify(profile));
+}
+function createSampleProject() {
+  const now = new Date();
+  const dateStr = now.toISOString().slice(0, 10);
+  const number = `СМ-${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-01`;
+  return {
+    id: 'proj_' + Date.now(),
+    number,
+    date: dateStr,
+    professionId: 'remont',
+    title: 'Косметический ремонт комнаты 18 м²',
+    clientName: 'Петров Дмитрий Владимирович',
+    clientPhone: '+7 (916) 555-22-11',
+    clientAddress: 'г. Москва, ул. Ленина, д. 15, кв. 42',
+    clientPassport: '',
+    workDays: 14,
+    discountPercent: 0,
+    markupPercent: 0,
+    validDays: 14,
+    notes: 'Уборка строительного мусора после завершения работ включена. Оплата поэтапная по факту выполнения этапов.',
+    sections: [
+      {
+        id: 'sec_1',
+        name: 'Комната 18 м² — Подготовка и стены',
+        items: [
+          { id: 'i_1', name: 'Снятие старых обоев', unit: 'м²', qty: 46, price: 180, type: 'work' },
+          { id: 'i_2', name: 'Грунтование стен (за 1 слой)', unit: 'м²', qty: 46, price: 90, type: 'work' },
+          { id: 'i_3', name: 'Шпаклёвка стен под обои (2 слоя + шлифовка)', unit: 'м²', qty: 46, price: 520, type: 'work' },
+          { id: 'i_4', name: 'Поклейка флизелиновых / виниловых обоев', unit: 'м²', qty: 46, price: 420, type: 'work' }
+        ]
+      },
+      {
+        id: 'sec_2',
+        name: 'Полы',
+        items: [
+          { id: 'i_5', name: 'Устройство наливного пола (выравнивание)', unit: 'м²', qty: 18, price: 550, type: 'work' },
+          { id: 'i_6', name: 'Укладка ламината (прямая) на подложку', unit: 'м²', qty: 18, price: 490, type: 'work' },
+          { id: 'i_7', name: 'Монтаж напольного плинтуса (ПВХ / МДФ)', unit: 'м.п.', qty: 17, price: 320, type: 'work' }
+        ]
+      },
+      {
+        id: 'sec_3',
+        name: 'Черновые материалы (закупка)',
+        items: [
+          { id: 'i_8', name: 'Грунтовка глубокого проникновения (10 л)', unit: 'кан.', qty: 1, price: 950, type: 'material' },
+          { id: 'i_9', name: 'Шпаклёвка финишная полимерная (20 кг)', unit: 'меш.', qty: 3, price: 1150, type: 'material' },
+          { id: 'i_10', name: 'Наливной пол самовыравнивающийся (20 кг)', unit: 'меш.', qty: 8, price: 580, type: 'material' },
+          { id: 'i_11', name: 'Расходники (маяки, уголки, плёнка, скотч, буры)', unit: 'компл.', qty: 1, price: 4500, type: 'material' }
+        ]
+      }
+    ],
+    updatedAt: Date.now()
+  };
+}
+function createEmptyProject(professionId = 'remont') {
+  const now = new Date();
+  const dateStr = now.toISOString().slice(0, 10);
+  const rand = String(Math.floor(10 + Math.random() * 89));
+  return {
+    id: 'proj_' + Date.now(),
+    number: `СМ-${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${rand}`,
+    date: dateStr,
+    professionId,
+    title: 'Новая смета',
+    clientName: '',
+    clientPhone: '',
+    clientAddress: '',
+    clientPassport: '',
+    workDays: 10,
+    discountPercent: 0,
+    markupPercent: 0,
+    validDays: 14,
+    notes: 'Оплата поэтапная. Стоимость работ фиксируется на срок действия предложения.',
+    sections: [
+      {
+        id: 'sec_' + Date.now(),
+        name: 'Основные работы',
+        items: []
+      }
+    ],
+    updatedAt: Date.now()
+  };
+}
+function loadProjects() {
+  try {
+    const raw = localStorage.getItem(KEYS.PROJECTS);
+    if (!raw) {
+      const sample = createSampleProject();
+      saveProjects([sample]);
+      return [sample];
+    }
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      const sample = createSampleProject();
+      saveProjects([sample]);
+      return [sample];
+    }
+    return parsed;
+  } catch {
+    const sample = createSampleProject();
+    return [sample];
+  }
+}
+function saveProjects(projects) {
+  localStorage.setItem(KEYS.PROJECTS, JSON.stringify(projects));
+}
+function getActiveProjectId(projects) {
+  const saved = localStorage.getItem(KEYS.ACTIVE_ID);
+  if (saved && projects.some((p) => p.id === saved)) return saved;
+  return projects[0]?.id || null;
+}
+function setActiveProjectId(id) {
+  localStorage.setItem(KEYS.ACTIVE_ID, id);
+}
+function loadCustomItems() {
+  try {
+    const raw = localStorage.getItem(KEYS.CUSTOM_ITEMS);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+function saveCustomItems(items) {
+  localStorage.setItem(KEYS.CUSTOM_ITEMS, JSON.stringify(items));
+}
+function exportBackupJson() {
+  const data = {
+    app: 'SmetaMaster',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    profile: loadProfile(),
+    projects: loadProjects(),
+    customItems: loadCustomItems()
+  };
+  return JSON.stringify(data, null, 2);
+}
+function importBackupJson(jsonText) {
+  const data = JSON.parse(jsonText);
+  if (!data || data.app !== 'SmetaMaster') {
+    throw new Error('Неверный формат файла резервной копии СметаМастер');
+  }
+  if (data.profile) saveProfile(data.profile);
+  if (Array.isArray(data.projects) && data.projects.length > 0) {
+    saveProjects(data.projects);
+    setActiveProjectId(data.projects[0].id);
+  }
+  if (Array.isArray(data.customItems)) saveCustomItems(data.customItems);
+  return true;
+}
+
+
+// === js/license.js ===
+// Именная офлайн-лицензия СметаМастер (работает без сервера, на https, localhost и file://)
+// Ключ привязывается к ФИО/ИП мастера и тарифу (BASE или PRO).
+
+const LICENSE_STORAGE_KEY = 'smetamaster_license_v1';
+
+// Секретная соль (должна совпадать с admin-keygen/keygen.html)
+const _S = ['SM2026', 'PRO', 'AVITO', 'K9X4M7', 'V1'].join(':');
+
+// Компактный чистый SHA-256 (работает офлайн без crypto.subtle)
+function sha256(ascii) {
+  function rightRotate(value, amount) {
+    return (value >>> amount) | (value << (32 - amount));
+  }
+  const mathPow = Math.pow;
+  const maxWord = mathPow(2, 32);
+  let result = '';
+  const words = [];
+  const utf8 = unescape(encodeURIComponent(ascii));
+  const asciiBitLength = utf8.length * 8;
+
+  const hash = [];
+  const k = [];
+  let primeCounter = 0;
+  const isComposite = {};
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+
+  let msg = utf8 + '\x80';
+  while ((msg.length % 64) - 56) msg += '\x00';
+  for (let i = 0; i < msg.length; i++) {
+    const j = msg.charCodeAt(i);
+    words[i >> 2] |= j << (((3 - i) % 4) * 8);
+  }
+  words[words.length] = (asciiBitLength / maxWord) | 0;
+  words[words.length] = asciiBitLength;
+
+  for (let j = 0; j < words.length; ) {
+    const w = words.slice(j, (j += 16));
+    const oldHash = hash.slice(0);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2];
+      const a = hash[0], e = hash[4];
+      const temp1 =
+        hash[7] +
+        (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+        ((e & hash[5]) ^ (~e & hash[6])) +
+        k[i] +
+        (w[i] =
+          i < 16
+            ? w[i]
+            : (w[i - 16] +
+                (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                w[i - 7] +
+                (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+              0);
+      const temp2 =
+        (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+        ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash[7] = hash[6];
+      hash[6] = hash[5];
+      hash[5] = hash[4];
+      hash[4] = (hash[3] + temp1) | 0;
+      hash[3] = hash[2];
+      hash[2] = hash[1];
+      hash[1] = hash[0];
+      hash[0] = (temp1 + temp2) | 0;
+    }
+    for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+
+  for (let i = 0; i < 8; i++) {
+    for (let j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += (b < 16 ? 0 : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+function normalizeOwner(name) {
+  return String(name || '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+function computeExpectedKey(ownerName, tier) {
+  const cleanTier = tier === 'PRO' ? 'PRO' : 'BASE';
+  const norm = normalizeOwner(ownerName);
+  if (!norm) return '';
+  const digest = sha256(`${_S}|${cleanTier}|${norm}|${sha256(norm + _S)}`).toUpperCase();
+  const part1 = digest.slice(0, 4);
+  const part2 = digest.slice(4, 8);
+  const part3 = digest.slice(8, 12);
+  return `SM-${cleanTier}-${part1}-${part2}-${part3}`;
+}
+function verifyKey(ownerName, rawKey) {
+  const key = String(rawKey || '').trim().toUpperCase();
+  if (!ownerName || !key) return { valid: false, reason: 'Заполните ФИО/ИП и ключ активации' };
+
+  if (key === computeExpectedKey(ownerName, 'PRO')) {
+    return { valid: true, tier: 'PRO', owner: ownerName.trim(), key };
+  }
+  if (key === computeExpectedKey(ownerName, 'BASE')) {
+    return { valid: true, tier: 'BASE', owner: ownerName.trim(), key };
+  }
+  return {
+    valid: false,
+    reason: 'Ключ не подошёл. Проверьте точное написание ФИО/ИП (как при покупке) и сам ключ.'
+  };
+}
+function loadLicense() {
+  try {
+    const raw = localStorage.getItem(LICENSE_STORAGE_KEY);
+    if (!raw) return { active: false, tier: 'DEMO', owner: '', key: '' };
+    const data = JSON.parse(raw);
+    const check = verifyKey(data.owner, data.key);
+    if (!check.valid) return { active: false, tier: 'DEMO', owner: '', key: '' };
+    return {
+      active: true,
+      tier: check.tier,
+      owner: check.owner,
+      key: check.key,
+      activatedAt: data.activatedAt || ''
+    };
+  } catch {
+    return { active: false, tier: 'DEMO', owner: '', key: '' };
+  }
+}
+function activateLicense(ownerName, rawKey) {
+  const check = verifyKey(ownerName, rawKey);
+  if (!check.valid) return check;
+  const payload = {
+    owner: check.owner,
+    tier: check.tier,
+    key: check.key,
+    activatedAt: new Date().toISOString()
+  };
+  localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify(payload));
+  return { valid: true, license: { active: true, ...payload } };
+}
+function clearLicense() {
+  localStorage.removeItem(LICENSE_STORAGE_KEY);
+}
+
+
+// === js/pdf.js ===
+// Генератор брендированной PDF-сметы / коммерческого предложения (A4)
+function formatMoney(n) {
+  return Math.round(Number(n) || 0).toLocaleString('ru-RU') + ' ₽';
+}
+function formatDateRu(isoDate) {
+  if (!isoDate) return '';
+  const parts = isoDate.split('-');
+  if (parts.length !== 3) return isoDate;
+  return `${parts[2]}.${parts[1]}.${parts[0]}`;
+}
+function calculateTotals(project) {
+  let worksTotal = 0;
+  let materialsTotal = 0;
+
+  for (const sec of project.sections || []) {
+    for (const item of sec.items || []) {
+      const sum = (Number(item.qty) || 0) * (Number(item.price) || 0);
+      if (item.type === 'material') materialsTotal += sum;
+      else worksTotal += sum;
+    }
+  }
+
+  const subtotal = worksTotal + materialsTotal;
+  const markupPercent = Number(project.markupPercent) || 0;
+  const discountPercent = Number(project.discountPercent) || 0;
+  const markupAmount = Math.round(subtotal * (markupPercent / 100));
+  const afterMarkup = subtotal + markupAmount;
+  const discountAmount = Math.round(afterMarkup * (discountPercent / 100));
+  const grandTotal = Math.max(0, afterMarkup - discountAmount);
+
+  return {
+    worksTotal,
+    materialsTotal,
+    subtotal,
+    markupPercent,
+    markupAmount,
+    discountPercent,
+    discountAmount,
+    grandTotal
+  };
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+function renderEstimateDocumentHtml(project, profile, license) {
+  const totals = calculateTotals(project);
+  const isDemo = !license?.active;
+
+  let rowNum = 1;
+  const sectionsHtml = (project.sections || [])
+    .filter((s) => s.items && s.items.length > 0)
+    .map((sec) => {
+      const secTotal = sec.items.reduce(
+        (acc, it) => acc + (Number(it.qty) || 0) * (Number(it.price) || 0),
+        0
+      );
+      const rows = sec.items
+        .map((it) => {
+          const sum = (Number(it.qty) || 0) * (Number(it.price) || 0);
+          const tag = it.type === 'material' ? '<span class="doc-tag-mat">мат.</span>' : '';
+          return `
+            <tr>
+              <td class="c-num">${rowNum++}</td>
+              <td class="c-name">${escapeHtml(it.name)} ${tag}</td>
+              <td class="c-unit">${escapeHtml(it.unit)}</td>
+              <td class="c-qty">${Number(it.qty) || 0}</td>
+              <td class="c-price">${formatMoney(it.price)}</td>
+              <td class="c-sum">${formatMoney(sum)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      return `
+        <tr class="doc-sec-row">
+          <td colspan="5">${escapeHtml(sec.name)}</td>
+          <td class="c-sum">${formatMoney(secTotal)}</td>
+        </tr>
+        ${rows}
+      `;
+    })
+    .join('');
+
+  const watermarkHtml = isDemo
+    ? `<div class="doc-watermark">ДЕМО-ВЕРСИЯ · СметаМастер</div>`
+    : '';
+
+  const logoHtml = profile.logoDataUrl
+    ? `<img src="${profile.logoDataUrl}" alt="Логотип" class="doc-logo" />`
+    : `<div class="doc-logo-placeholder">${escapeHtml((profile.companyName || 'СМ').slice(0, 2).toUpperCase())}</div>`;
+
+  return `
+    <div class="doc-page ${isDemo ? 'is-demo' : ''}">
+      ${watermarkHtml}
+
+      <div class="doc-header">
+        <div class="doc-brand">
+          ${logoHtml}
+          <div>
+            <div class="doc-company">${escapeHtml(profile.companyName || 'Исполнитель')}</div>
+            <div class="doc-subtitle">${escapeHtml(profile.subtitle || '')}</div>
+          </div>
+        </div>
+        <div class="doc-contacts">
+          ${profile.phone ? `<div><strong>Тел.:</strong> ${escapeHtml(profile.phone)}</div>` : ''}
+          ${profile.email ? `<div>${escapeHtml(profile.email)}</div>` : ''}
+          ${profile.city ? `<div>${escapeHtml(profile.city)}</div>` : ''}
+          ${profile.inn ? `<div>ИНН ${escapeHtml(profile.inn)}</div>` : ''}
+        </div>
+      </div>
+
+      <div class="doc-title-bar">
+        <div>
+          <div class="doc-kicker">КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ / СМЕТА</div>
+          <h2 class="doc-title">${escapeHtml(project.title || 'Смета на выполнение работ')}</h2>
+        </div>
+        <div class="doc-meta">
+          <div>№ <strong>${escapeHtml(project.number)}</strong></div>
+          <div>от <strong>${formatDateRu(project.date)}</strong></div>
+          <div>Срок работ: <strong>${Number(project.workDays) || 0} дн.</strong></div>
+        </div>
+      </div>
+
+      <div class="doc-client-box">
+        <div><span class="doc-label">Заказчик:</span> <strong>${escapeHtml(project.clientName || 'Не указан')}</strong></div>
+        ${project.clientPhone ? `<div><span class="doc-label">Телефон:</span> ${escapeHtml(project.clientPhone)}</div>` : ''}
+        ${project.clientAddress ? `<div><span class="doc-label">Адрес объекта:</span> ${escapeHtml(project.clientAddress)}</div>` : ''}
+      </div>
+
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th class="c-num">№</th>
+            <th class="c-name">Наименование работ / материалов</th>
+            <th class="c-unit">Ед.</th>
+            <th class="c-qty">Кол-во</th>
+            <th class="c-price">Цена</th>
+            <th class="c-sum">Сумма</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${
+            sectionsHtml ||
+            `<tr><td colspan="6" style="text-align:center;padding:24px;color:#64748b;">Добавьте позиции в смету</td></tr>`
+          }
+        </tbody>
+      </table>
+
+      <div class="doc-summary-grid">
+        <div class="doc-notes">
+          <div class="doc-notes-title">Условия и примечания</div>
+          <p>${escapeHtml(project.notes || 'Стоимость работ фиксируется после согласования сметы.')}</p>
+          <p class="doc-validity">
+            Гарантия на работы: <strong>${Number(profile.warrantyMonths) || 12} мес.</strong> ·
+            Предоплата: <strong>${Number(profile.prepaymentPercent) || 0}%</strong> ·
+            Предложение действительно: <strong>${Number(project.validDays) || 14} дн.</strong>
+          </p>
+        </div>
+
+        <div class="doc-totals">
+          <div class="doc-total-row"><span>Стоимость работ:</span><span>${formatMoney(totals.worksTotal)}</span></div>
+          <div class="doc-total-row"><span>Материалы (ориентир):</span><span>${formatMoney(totals.materialsTotal)}</span></div>
+          ${
+            totals.markupPercent > 0
+              ? `<div class="doc-total-row"><span>Наценка (${totals.markupPercent}%):</span><span>+${formatMoney(totals.markupAmount)}</span></div>`
+              : ''
+          }
+          ${
+            totals.discountPercent > 0
+              ? `<div class="doc-total-row doc-discount"><span>Скидка (${totals.discountPercent}%):</span><span>−${formatMoney(totals.discountAmount)}</span></div>`
+              : ''
+          }
+          <div class="doc-total-grand">
+            <span>ИТОГО К ОПЛАТЕ:</span>
+            <span>${formatMoney(totals.grandTotal)}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-signatures">
+        <div class="doc-sig-col">
+          <div class="doc-sig-title">Исполнитель</div>
+          <div class="doc-sig-name">${escapeHtml(profile.companyName || '')}</div>
+          <div class="doc-sig-line">__________________ / __________________</div>
+        </div>
+        <div class="doc-sig-col">
+          <div class="doc-sig-title">Заказчик (смету согласовал)</div>
+          <div class="doc-sig-name">${escapeHtml(project.clientName || '_________________________')}</div>
+          <div class="doc-sig-line">__________________ / __________________</div>
+        </div>
+      </div>
+
+      ${
+        isDemo
+          ? `<div class="doc-demo-footer">Создано в демо-версии «СметаМастер». Активируйте лицензионный ключ, чтобы убрать водяной знак.</div>`
+          : ''
+      }
+    </div>
+  `;
+}
+
+
+// === js/contract.js ===
+// Генератор Договора подряда, Акта сдачи-приёмки и текстов для WhatsApp / Telegram
+
+function escapeHtmlContract(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Сумма прописью в рублях (для юридических документов)
+function rubToWords(amount) {
+  const num = Math.floor(Math.abs(Number(amount) || 0));
+  if (num === 0) return 'Ноль рублей 00 копеек';
+
+  const units = [
+    ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'],
+    ['', 'одна', 'две', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять']
+  ];
+  const teens = [
+    'десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать',
+    'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'
+  ];
+  const tens = [
+    '', '', 'двадцать', 'тридцать', 'сорок', 'пятьдесят',
+    'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто'
+  ];
+  const hundreds = [
+    '', 'сто', 'двести', 'триста', 'четыреста', 'пятьсот',
+    'шестьсот', 'семьсот', 'восемьсот', 'девятьсот'
+  ];
+  const forms = [
+    ['рубль', 'рубля', 'рублей', 0],
+    ['тысяча', 'тысячи', 'тысяч', 1],
+    ['миллион', 'миллиона', 'миллионов', 0]
+  ];
+
+  function morph(n, f) {
+    const n100 = n % 100;
+    const n10 = n % 10;
+    if (n100 > 10 && n100 < 20) return f[2];
+    if (n10 === 1) return f[0];
+    if (n10 >= 2 && n10 <= 4) return f[1];
+    return f[2];
+  }
+
+  function triad(n, gender) {
+    const out = [];
+    const h = Math.floor(n / 100);
+    const t = Math.floor((n % 100) / 10);
+    const u = n % 10;
+    if (h) out.push(hundreds[h]);
+    if (t === 1) out.push(teens[u]);
+    else {
+      if (t) out.push(tens[t]);
+      if (u) out.push(units[gender][u]);
+    }
+    return out.join(' ');
+  }
+
+  const parts = [];
+  const millions = Math.floor(num / 1000000);
+  const thousands = Math.floor((num % 1000000) / 1000);
+  const rest = num % 1000;
+
+  if (millions) parts.push(`${triad(millions, 0)} ${morph(millions, forms[2])}`);
+  if (thousands) parts.push(`${triad(thousands, 1)} ${morph(thousands, forms[1])}`);
+  if (rest || parts.length === 0) parts.push(`${triad(rest, 0)} ${morph(rest, forms[0])}`);
+  else parts.push(morph(num, forms[0]));
+
+  const text = parts.join(' ').replace(/\s+/g, ' ').trim() + ' 00 копеек';
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+function renderContractHtml(project, profile, license) {
+  const totals = calculateTotals(project);
+  const prepayPct = Number(profile.prepaymentPercent) || 0;
+  const prepaySum = Math.round(totals.grandTotal * (prepayPct / 100));
+  const remainSum = Math.max(0, totals.grandTotal - prepaySum);
+  const warranty = Number(profile.warrantyMonths) || 12;
+  const isDemo = !license?.active;
+
+  return `
+    <div class="doc-page contract-page ${isDemo ? 'is-demo' : ''}">
+      ${isDemo ? `<div class="doc-watermark">ДЕМО-ВЕРСИЯ · СметаМастер</div>` : ''}
+
+      <h2 class="contract-title">ДОГОВОР ПОДРЯДА № ${escapeHtmlContract(project.number)}</h2>
+      <div class="contract-subbar">
+        <span>${escapeHtmlContract(profile.city || 'г. Москва')}</span>
+        <span>«${formatDateRu(project.date)}»</span>
+      </div>
+
+      <p>
+        <strong>${escapeHtmlContract(profile.companyName || 'Исполнитель')}</strong>, именуемый в дальнейшем
+        <strong>«Исполнитель»</strong>, с одной стороны, и
+        <strong>${escapeHtmlContract(project.clientName || '________________________________________')}</strong>,
+        именуемый в дальнейшем <strong>«Заказчик»</strong>, с другой стороны, совместно именуемые «Стороны»,
+        заключили настоящий Договор о нижеследующем:
+      </p>
+
+      <h3>1. Предмет договора</h3>
+      <p>
+        1.1. Исполнитель обязуется выполнить по заданию Заказчика комплекс работ:
+        <strong>«${escapeHtmlContract(project.title || 'Ремонтно-отделочные работы')}»</strong>
+        на объекте по адресу: <strong>${escapeHtmlContract(project.clientAddress || '___________________________')}</strong>,
+        в соответствии со Сметой (Приложение № 1 к настоящему Договору), а Заказчик обязуется принять
+        результат работ и оплатить его в порядке и сроки, установленные настоящим Договором.
+      </p>
+
+      <h3>2. Стоимость работ и порядок расчётов</h3>
+      <p>
+        2.1. Общая стоимость по настоящему Договору согласно Смете № ${escapeHtmlContract(project.number)} составляет
+        <strong>${formatMoney(totals.grandTotal)}</strong> (${escapeHtmlContract(rubToWords(totals.grandTotal))}),
+        в том числе стоимость работ — <strong>${formatMoney(totals.worksTotal)}</strong>,
+        ориентировочная стоимость материалов — <strong>${formatMoney(totals.materialsTotal)}</strong>.
+      </p>
+      <p>
+        2.2. Порядок оплаты: Заказчик вносит предоплату в размере <strong>${prepayPct}%</strong>
+        (<strong>${formatMoney(prepaySum)}</strong>) в день подписания Договора. Оставшаяся сумма
+        <strong>${formatMoney(remainSum)}</strong> выплачивается Заказчиком в течение 2 (двух) рабочих дней
+        после подписания Акта сдачи-приёмки выполненных работ.
+      </p>
+      <p>
+        2.3. Дополнительные работы, не предусмотренные Сметой, согласовываются Сторонами отдельно
+        и оплачиваются на основании дополнительного соглашения или обновлённой сметы.
+      </p>
+
+      <h3>3. Сроки выполнения работ</h3>
+      <p>
+        3.1. Срок выполнения работ составляет <strong>${Number(project.workDays) || 10} календарных дней</strong>
+        с момента получения предоплаты и предоставления Исполнителю свободного доступа на объект.
+      </p>
+      <p>
+        3.2. В случае задержки поставки материалов по вине Заказчика срок выполнения работ соразмерно продлевается.
+      </p>
+
+      <h3>4. Гарантийные обязательства</h3>
+      <p>
+        4.1. Исполнитель предоставляет гарантию на качество выполненных работ сроком на
+        <strong>${warranty} месяцев</strong> с даты подписания Акта сдачи-приёмки.
+      </p>
+      <p>
+        4.2. Гарантия не распространяется на дефекты, возникшие вследствие нарушения правил эксплуатации,
+        аварий инженерных сетей или использования некачественных материалов, предоставленных Заказчиком.
+      </p>
+
+      <h3>5. Реквизиты и подписи Сторон</h3>
+      <table class="contract-req-table">
+        <tr>
+          <td style="width:50%;vertical-align:top;">
+            <strong>ИСПОЛНИТЕЛЬ:</strong><br/>
+            ${escapeHtmlContract(profile.companyName || '')}<br/>
+            ${profile.inn ? `ИНН: ${escapeHtmlContract(profile.inn)}<br/>` : ''}
+            ${profile.ogrn ? `ОГРН/ОГРНИП: ${escapeHtmlContract(profile.ogrn)}<br/>` : ''}
+            ${profile.address ? `Адрес: ${escapeHtmlContract(profile.address)}<br/>` : ''}
+            ${profile.phone ? `Тел.: ${escapeHtmlContract(profile.phone)}<br/>` : ''}
+            ${profile.bankDetails ? `${escapeHtmlContract(profile.bankDetails)}<br/>` : ''}
+            <br/><br/>
+            Подпись: ___________________
+          </td>
+          <td style="width:50%;vertical-align:top;">
+            <strong>ЗАКАЗЧИК:</strong><br/>
+            ${escapeHtmlContract(project.clientName || '___________________________')}<br/>
+            ${project.clientPhone ? `Тел.: ${escapeHtmlContract(project.clientPhone)}<br/>` : ''}
+            ${project.clientAddress ? `Адрес объекта: ${escapeHtmlContract(project.clientAddress)}<br/>` : ''}
+            ${project.clientPassport ? `Паспорт: ${escapeHtmlContract(project.clientPassport)}<br/>` : 'Паспорт: ___________________<br/>'}
+            <br/><br/><br/>
+            Подпись: ___________________
+          </td>
+        </tr>
+      </table>
+    </div>
+  `;
+}
+function renderActHtml(project, profile, license) {
+  const totals = calculateTotals(project);
+  const isDemo = !license?.active;
+  const todayStr = formatDateRu(new Date().toISOString().slice(0, 10));
+
+  const rowsHtml = (project.sections || [])
+    .filter((s) => s.items && s.items.length > 0)
+    .map((sec, idx) => {
+      const secSum = sec.items.reduce(
+        (acc, it) => acc + (Number(it.qty) || 0) * (Number(it.price) || 0),
+        0
+      );
+      return `
+        <tr>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td>${escapeHtmlContract(sec.name)} (позиций: ${sec.items.length})</td>
+          <td style="text-align:right;font-weight:600;white-space:nowrap;">${formatMoney(secSum)}</td>
+        </tr>
+      `;
+    })
+    .join('');
+
+  return `
+    <div class="doc-page contract-page ${isDemo ? 'is-demo' : ''}">
+      ${isDemo ? `<div class="doc-watermark">ДЕМО-ВЕРСИЯ · СметаМастер</div>` : ''}
+
+      <h2 class="contract-title">АКТ СДАЧИ-ПРИЁМКИ ВЫПОЛНЕННЫХ РАБОТ</h2>
+      <div style="text-align:center;font-size:12px;margin-bottom:10px;color:#475569;">
+        к Договору подряда № ${escapeHtmlContract(project.number)} от ${formatDateRu(project.date)}
+      </div>
+      <div class="contract-subbar">
+        <span>${escapeHtmlContract(profile.city || 'г. Москва')}</span>
+        <span>«${todayStr}»</span>
+      </div>
+
+      <p>
+        <strong>${escapeHtmlContract(profile.companyName || 'Исполнитель')}</strong> («Исполнитель»), с одной стороны, и
+        <strong>${escapeHtmlContract(project.clientName || '________________________________________')}</strong> («Заказчик»),
+        с другой стороны, составили настоящий Акт о том, что Исполнитель выполнил, а Заказчик принял следующие работы
+        по объекту: <strong>${escapeHtmlContract(project.title || 'Выполнение работ')}</strong>
+        (адрес: <strong>${escapeHtmlContract(project.clientAddress || '___________________________')}</strong>):
+      </p>
+
+      <table class="contract-req-table" style="margin-bottom:14px;">
+        <thead>
+          <tr style="background:#f1f5f9;">
+            <th style="border:1px solid #cbd5e1;padding:7px;width:40px;">№</th>
+            <th style="border:1px solid #cbd5e1;padding:7px;text-align:left;">Наименование этапа / раздела работ</th>
+            <th style="border:1px solid #cbd5e1;padding:7px;text-align:right;width:130px;">Сумма</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml || '<tr><td colspan="3" style="text-align:center;padding:12px;">Нет позиций</td></tr>'}
+        </tbody>
+      </table>
+
+      <p>
+        <strong>Всего выполнено работ и оказано услуг на сумму:</strong>
+        <strong>${formatMoney(totals.grandTotal)}</strong> (${escapeHtmlContract(rubToWords(totals.grandTotal))}).
+        ${totals.discountPercent > 0 ? `С учётом предоставленной скидки ${totals.discountPercent}%.` : ''}
+      </p>
+
+      <p>
+        Вышеперечисленные работы выполнены полностью, в установленные сроки и с надлежащим качеством.
+        Заказчик претензий по объёму, качеству и срокам выполнения работ к Исполнителю не имеет.
+      </p>
+
+      <p>
+        Настоящий Акт составлен в двух экземплярах, имеющих одинаковую юридическую силу — по одному для каждой из Сторон.
+      </p>
+
+      <table class="contract-req-table" style="margin-top:20px;">
+        <tr>
+          <td style="width:50%;vertical-align:top;">
+            <strong>РАБОТЫ СДАЛ (Исполнитель):</strong><br/>
+            ${escapeHtmlContract(profile.companyName || '')}<br/>
+            ${profile.phone ? `Тел.: ${escapeHtmlContract(profile.phone)}<br/>` : ''}
+            <br/><br/>
+            Подпись: ___________________
+          </td>
+          <td style="width:50%;vertical-align:top;">
+            <strong>РАБОТЫ ПРИНЯЛ (Заказчик):</strong><br/>
+            ${escapeHtmlContract(project.clientName || '___________________________')}<br/>
+            ${project.clientPhone ? `Тел.: ${escapeHtmlContract(project.clientPhone)}<br/>` : ''}
+            <br/><br/>
+            Подпись: ___________________
+          </td>
+        </tr>
+      </table>
+    </div>
+  `;
+}
+
+function downloadWordHtml(innerHtml, title, fileName) {
+  const docContent = `
+    <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+    <head>
+      <meta charset='utf-8'>
+      <title>${title}</title>
+      <style>
+        body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.4; color: #000; }
+        .contract-title { text-align: center; font-size: 14pt; font-weight: bold; margin-bottom: 8pt; }
+        .contract-subbar { display: flex; justify-content: space-between; margin-bottom: 14pt; font-size: 11pt; }
+        h3 { font-size: 12pt; margin: 12pt 0 6pt; }
+        p { text-align: justify; margin: 4pt 0 8pt; }
+        table.contract-req-table { width: 100%; border-collapse: collapse; margin-top: 12pt; }
+        table.contract-req-table td, table.contract-req-table th { border: 1px solid #999; padding: 7pt; font-size: 10.5pt; }
+        .doc-watermark { display: none; }
+      </style>
+    </head>
+    <body>${innerHtml}</body>
+    </html>
+  `;
+  const blob = new Blob(['\ufeff', docContent], { type: 'application/msword;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function downloadContractDoc(project, profile, license) {
+  downloadWordHtml(
+    renderContractHtml(project, profile, license),
+    `Договор подряда ${project.number}`,
+    `Dogovor_${project.number || 'smeta'}.doc`
+  );
+}
+function downloadActDoc(project, profile, license) {
+  downloadWordHtml(
+    renderActHtml(project, profile, license),
+    `Акт выполненных работ ${project.number}`,
+    `Akt_${project.number || 'smeta'}.doc`
+  );
+}
+
+// Готовый структурированный текст сметы для WhatsApp / Telegram
+function buildMessengerEstimateText(project, profile) {
+  const totals = calculateTotals(project);
+  const lines = [];
+  lines.push(`📋 *СМЕТА № ${project.number}*`);
+  if (project.title) lines.push(`Объект: ${project.title}`);
+  if (project.clientAddress) lines.push(`Адрес: ${project.clientAddress}`);
+  lines.push('');
+
+  (project.sections || []).forEach((sec) => {
+    if (!sec.items?.length) return;
+    const secSum = sec.items.reduce((acc, it) => acc + (Number(it.qty) || 0) * (Number(it.price) || 0), 0);
+    lines.push(`▪️ *${sec.name}* — ${formatMoney(secSum)}`);
+    sec.items.forEach((it) => {
+      const sum = (Number(it.qty) || 0) * (Number(it.price) || 0);
+      lines.push(`  • ${it.name}: ${it.qty} ${it.unit} × ${formatMoney(it.price)} = ${formatMoney(sum)}`);
+    });
+    lines.push('');
+  });
+
+  lines.push(`🔧 Работы: *${formatMoney(totals.worksTotal)}*`);
+  if (totals.materialsTotal > 0) {
+    lines.push(`📦 Материалы (ориентир): *${formatMoney(totals.materialsTotal)}*`);
+  }
+  if (totals.markupPercent > 0) {
+    lines.push(`➕ Наценка (${totals.markupPercent}%): +${formatMoney(totals.markupAmount)}`);
+  }
+  if (totals.discountPercent > 0) {
+    lines.push(`🎁 Скидка (${totals.discountPercent}%): −${formatMoney(totals.discountAmount)}`);
+  }
+  lines.push(`💰 *ИТОГО: ${formatMoney(totals.grandTotal)}*`);
+  lines.push('');
+  lines.push(`⏱ Срок работ: ${Number(project.workDays) || 10} дн. · Гарантия: ${Number(profile.warrantyMonths) || 12} мес.`);
+  if (profile.companyName || profile.phone) {
+    lines.push(`👤 ${profile.companyName || ''} ${profile.phone ? '· ' + profile.phone : ''}`.trim());
+  }
+  return lines.join('\n');
+}
+
+// Отдельный список материалов на закупку (для Леруа / Петровича / снабженца)
+function buildShoppingListText(project) {
+  const matItems = [];
+  (project.sections || []).forEach((sec) => {
+    (sec.items || []).forEach((it) => {
+      if (it.type === 'material') matItems.push(it);
+    });
+  });
+
+  if (matItems.length === 0) {
+    return '';
+  }
+
+  let total = 0;
+  const lines = [];
+  lines.push(`🛒 *СПИСОК МАТЕРИАЛОВ НА ЗАКУПКУ*`);
+  if (project.title) lines.push(`Объект: ${project.title}`);
+  if (project.clientAddress) lines.push(`Адрес: ${project.clientAddress}`);
+  lines.push('');
+
+  matItems.forEach((it, i) => {
+    const sum = (Number(it.qty) || 0) * (Number(it.price) || 0);
+    total += sum;
+    lines.push(`${i + 1}. ${it.name} — *${it.qty} ${it.unit}* (~${formatMoney(sum)})`);
+  });
+
+  lines.push('');
+  lines.push(`Ориентировочный бюджет на материалы: *${formatMoney(total)}*`);
+  return lines.join('\n');
+}
+
+
+// === js/app.js ===
+
+
+
+
+
+// State
+let profile = loadProfile();
+let projects = loadProjects();
+let customItems = loadCustomItems();
+let activeId = getActiveProjectId(projects);
+let license = loadLicense();
+let selectedProfessionId = getActiveProject()?.professionId || 'remont';
+let catalogQuery = '';
+let docMode = 'contract'; // 'contract' | 'act'
+
+function getActiveProject() {
+  return projects.find((p) => p.id === activeId) || projects[0];
+}
+
+function persistProjects() {
+  const proj = getActiveProject();
+  if (proj) proj.updatedAt = Date.now();
+  saveProjects(projects);
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  
+}
+
+// --- License Badge ---
+function renderLicenseUI() {
+  const badge = document.getElementById('licenseBadgeBtn');
+  const hintBtn = document.getElementById('pdfActivateHintBtn');
+  const deactivateWrap = document.getElementById('deactivateWrap');
+
+  if (license.active) {
+    badge.className = 'license-pill active';
+    badge.textContent = `✓ ${license.tier} · ${license.owner.slice(0, 22)}`;
+    if (hintBtn) hintBtn.style.display = 'none';
+    if (deactivateWrap) deactivateWrap.style.display = 'block';
+  } else {
+    badge.className = 'license-pill demo';
+    badge.textContent = '🔓 Демо · Активировать';
+    if (hintBtn) hintBtn.style.display = 'inline-flex';
+    if (deactivateWrap) deactivateWrap.style.display = 'none';
+  }
+}
+
+// --- Quick Templates Select ---
+function renderQuickTemplates() {
+  const sel = document.getElementById('quickTemplateSelect');
+  sel.innerHTML = QUICK_TEMPLATES.map(
+    (t) => `<option value="${t.id}">${t.name}</option>`
+  ).join('');
+}
+
+// --- Project Selector ---
+function renderProjectSelect() {
+  const sel = document.getElementById('projectSelect');
+  sel.innerHTML = projects
+    .map((p) => `<option value="${p.id}" ${p.id === activeId ? 'selected' : ''}>${p.number} — ${p.title || 'Без названия'}</option>`)
+    .join('');
+}
+
+// --- Project Fields ---
+function renderProjectFields() {
+  const p = getActiveProject();
+  if (!p) return;
+  document.getElementById('projTitle').value = p.title || '';
+  document.getElementById('projNumber').value = p.number || '';
+  document.getElementById('projClientName').value = p.clientName || '';
+  document.getElementById('projClientPhone').value = p.clientPhone || '';
+  document.getElementById('projDate').value = p.date || '';
+  document.getElementById('projClientAddress').value = p.clientAddress || '';
+  document.getElementById('projWorkDays').value = p.workDays ?? 14;
+  document.getElementById('projMarkup').value = p.markupPercent ?? 0;
+  document.getElementById('projDiscount').value = p.discountPercent ?? 0;
+  document.getElementById('projValidDays').value = p.validDays ?? 14;
+  document.getElementById('projNotes').value = p.notes || '';
+}
+
+// --- Totals ---
+function renderTotals() {
+  const p = getActiveProject();
+  if (!p) return;
+  const t = calculateTotals(p);
+  document.getElementById('sumWorks').textContent = formatMoney(t.worksTotal);
+  document.getElementById('sumMaterials').textContent = formatMoney(t.materialsTotal);
+  document.getElementById('sumGrand').textContent = formatMoney(t.grandTotal);
+  const rowDisc = document.getElementById('rowDiscount');
+  if (t.discountPercent > 0) {
+    rowDisc.style.display = 'flex';
+    document.getElementById('sumDiscount').textContent = `−${formatMoney(t.discountAmount)} (${t.discountPercent}%)`;
+  } else {
+    rowDisc.style.display = 'none';
+  }
+}
+
+// --- Target Section Dropdown ---
+function renderTargetSectionSelect() {
+  const p = getActiveProject();
+  const sel = document.getElementById('targetSectionSelect');
+  const prev = sel.value;
+  sel.innerHTML = (p.sections || [])
+    .map((s) => `<option value="${s.id}">${s.name}</option>`)
+    .join('');
+  if (prev && p.sections.some((s) => s.id === prev)) sel.value = prev;
+}
+
+function escapeAttr(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
+// --- Sections & Items ---
+function renderSections() {
+  const p = getActiveProject();
+  const container = document.getElementById('sectionsContainer');
+  container.innerHTML = '';
+
+  (p.sections || []).forEach((sec) => {
+    const secSum = sec.items.reduce((acc, it) => acc + (Number(it.qty) || 0) * (Number(it.price) || 0), 0);
+    const card = document.createElement('div');
+    card.className = 'section-card';
+    card.innerHTML = `
+      <div class="section-header">
+        <input class="section-name-input" type="text" value="${escapeAttr(sec.name)}" data-sec-name="${sec.id}" />
+        <span class="section-subtotal">${formatMoney(secSum)}</span>
+        <button class="del-btn" title="Удалить раздел" data-del-sec="${sec.id}">✕</button>
+      </div>
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th>Наименование</th>
+            <th class="col-type">Тип</th>
+            <th class="col-unit">Ед.</th>
+            <th class="col-qty">Кол-во</th>
+            <th class="col-price">Цена (₽)</th>
+            <th class="col-sum">Сумма</th>
+            <th class="col-del"></th>
+          </tr>
+        </thead>
+        <tbody>
+          ${
+            sec.items.length === 0
+              ? `<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:14px;">Нажмите «+ Добавить» в прайсе справа или «+ Своя позиция» ниже</td></tr>`
+              : sec.items
+                  .map((it) => {
+                    const rowSum = (Number(it.qty) || 0) * (Number(it.price) || 0);
+                    return `
+                      <tr data-item-row="${it.id}">
+                        <td><input type="text" value="${escapeAttr(it.name)}" data-field="name" data-sec="${sec.id}" data-item="${it.id}" /></td>
+                        <td class="col-type">
+                          <select data-field="type" data-sec="${sec.id}" data-item="${it.id}">
+                            <option value="work" ${it.type !== 'material' ? 'selected' : ''}>Работа</option>
+                            <option value="material" ${it.type === 'material' ? 'selected' : ''}>Материал</option>
+                          </select>
+                        </td>
+                        <td class="col-unit"><input type="text" value="${escapeAttr(it.unit)}" data-field="unit" data-sec="${sec.id}" data-item="${it.id}" /></td>
+                        <td class="col-qty">
+                          <div class="qty-wrap">
+                            <button class="qty-step" type="button" data-step="-1" data-sec="${sec.id}" data-item="${it.id}">−</button>
+                            <input type="number" step="any" min="0" value="${it.qty}" data-field="qty" data-sec="${sec.id}" data-item="${it.id}" />
+                            <button class="qty-step" type="button" data-step="1" data-sec="${sec.id}" data-item="${it.id}">+</button>
+                          </div>
+                        </td>
+                        <td class="col-price"><input type="number" step="any" min="0" value="${it.price}" data-field="price" data-sec="${sec.id}" data-item="${it.id}" /></td>
+                        <td class="col-sum" data-row-sum="${it.id}">${formatMoney(rowSum)}</td>
+                        <td class="col-del">
+                          <button class="star-btn" data-save-fav="${it.id}" data-sec="${sec.id}" title="Сохранить в Мой прайс">★</button>
+                          <button class="del-btn" data-del-item="${it.id}" data-sec="${sec.id}" title="Удалить">✕</button>
+                        </td>
+                      </tr>
+                    `;
+                  })
+                  .join('')
+          }
+        </tbody>
+      </table>
+      <div class="section-footer">
+        <button class="btn btn-outline btn-sm" data-add-custom="${sec.id}">+ Своя позиция</button>
+        <span style="font-size:12px;color:#64748b;">Позиций: ${sec.items.length}</span>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  renderTargetSectionSelect();
+  renderTotals();
+}
+
+// --- Catalog & My Price ---
+function renderProfessions() {
+  const wrap = document.getElementById('profPills');
+  const myPill = `<button class="prof-pill ${selectedProfessionId === '__custom__' ? 'active' : ''}" data-prof="__custom__">⭐ Мой прайс (${customItems.length})</button>`;
+  const profPills = PROFESSIONS.map((prof) => {
+    const locked = prof.tier === 'PRO' && license.tier === 'BASE';
+    const proTag = prof.tier === 'PRO' ? '<span class="pro-tag">PRO</span>' : '';
+    return `<button class="prof-pill ${prof.id === selectedProfessionId ? 'active' : ''}" data-prof="${prof.id}" title="${prof.description}">${prof.icon} ${prof.shortName}${proTag}${locked ? ' 🔒' : ''}</button>`;
+  }).join('');
+  wrap.innerHTML = myPill + profPills;
+}
+
+function renderCatalog() {
+  const listEl = document.getElementById('catalogList');
+  const q = catalogQuery.trim().toLowerCase();
+
+  if (selectedProfessionId === '__custom__') {
+    const filtered = customItems.filter((it) => !q || it.name.toLowerCase().includes(q));
+    if (!filtered.length) {
+      listEl.innerHTML = `<div style="padding:18px;text-align:center;color:#94a3b8;font-size:12.5px;">
+        Здесь появятся ваши личные расценки.<br/>Нажмите ★ на любой позиции в смете, чтобы сохранить её сюда навсегда!
+      </div>`;
+      return;
+    }
+    listEl.innerHTML =
+      `<div class="cat-group-title">Мои сохранённые расценки</div>` +
+      filtered
+        .map((it, idx) => {
+          const payload = encodeURIComponent(JSON.stringify(it));
+          return `
+            <div class="cat-item">
+              <div class="cat-item-info">
+                <div>${it.name}</div>
+                <div class="cat-item-meta">${formatMoney(it.price)} / ${it.unit} · ${it.type === 'material' ? 'Материал' : 'Работа'}</div>
+              </div>
+              <button class="cat-add-btn" data-add-cat="${payload}">+ Добавить</button>
+              <button class="del-btn" data-del-fav="${idx}" title="Убрать из прайса">✕</button>
+            </div>
+          `;
+        })
+        .join('');
+    return;
+  }
+
+  const prof = getProfessionById(selectedProfessionId);
+  let html = '';
+  for (const cat of prof.categories) {
+    const filtered = cat.items.filter(
+      (it) => !q || it.name.toLowerCase().includes(q) || cat.name.toLowerCase().includes(q)
+    );
+    if (!filtered.length) continue;
+    html += `<div class="cat-group-title">${cat.name}</div>`;
+    filtered.forEach((it) => {
+      const payload = encodeURIComponent(JSON.stringify(it));
+      html += `
+        <div class="cat-item">
+          <div class="cat-item-info">
+            <div>${it.name}</div>
+            <div class="cat-item-meta">${formatMoney(it.price)} / ${it.unit} · ${it.type === 'material' ? 'Материал' : 'Работа'}</div>
+          </div>
+          <button class="cat-add-btn" data-add-cat="${payload}">+ Добавить</button>
+        </div>
+      `;
+    });
+  }
+
+  listEl.innerHTML =
+    html || `<div style="padding:18px;text-align:center;color:#94a3b8;font-size:13px;">Ничего не найдено</div>`;
+}
+
+// --- Profile Form ---
+function renderProfileForm() {
+  document.getElementById('profCompany').value = profile.companyName || '';
+  document.getElementById('profSubtitle').value = profile.subtitle || '';
+  document.getElementById('profPhone').value = profile.phone || '';
+  document.getElementById('profEmail').value = profile.email || '';
+  document.getElementById('profCity').value = profile.city || '';
+  document.getElementById('profInn').value = profile.inn || '';
+  document.getElementById('profOgrn').value = profile.ogrn || '';
+  document.getElementById('profAddress').value = profile.address || '';
+  document.getElementById('profBank').value = profile.bankDetails || '';
+  document.getElementById('profWarranty').value = profile.warrantyMonths ?? 12;
+  document.getElementById('profPrepay').value = profile.prepaymentPercent ?? 30;
+}
+
+// --- Previews ---
+function renderPreviews() {
+  const p = getActiveProject();
+  document.getElementById('pdfPreviewWrap').innerHTML = renderEstimateDocumentHtml(p, profile, license);
+  document.getElementById('contractPreviewWrap').innerHTML =
+    docMode === 'act'
+      ? renderActHtml(p, profile, license)
+      : renderContractHtml(p, profile, license);
+  document.getElementById('contractNumLabel').textContent = p.number || '';
+  document.getElementById('modeContractBtn').classList.toggle('active', docMode === 'contract');
+  document.getElementById('modeActBtn').classList.toggle('active', docMode === 'act');
+}
+
+// --- Tabs ---
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
+  document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${tabName}`));
+  if (tabName === 'pdf' || tabName === 'contract') {
+    renderPreviews();
+  }
+}
+
+document.querySelectorAll('.tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+document.getElementById('quickPdfBtn').addEventListener('click', () => switchTab('pdf'));
+document.getElementById('quickContractBtn').addEventListener('click', () => switchTab('contract'));
+
+// --- Contract / Act Switch ---
+document.getElementById('modeContractBtn').addEventListener('click', () => {
+  docMode = 'contract';
+  renderPreviews();
+});
+document.getElementById('modeActBtn').addEventListener('click', () => {
+  docMode = 'act';
+  renderPreviews();
+});
+
+// --- WhatsApp / Telegram & Shopping List ---
+async function copyTextSafe(text, okMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(okMsg);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(okMsg);
+  }
+}
+
+function handleCopyMessenger() {
+  const txt = buildMessengerEstimateText(getActiveProject(), profile);
+  copyTextSafe(txt, 'Смета скопирована! Вставьте в WhatsApp или Telegram');
+}
+
+document.getElementById('copyMessengerBtn').addEventListener('click', handleCopyMessenger);
+document.getElementById('pdfCopyWaBtn').addEventListener('click', handleCopyMessenger);
+
+document.getElementById('copyShoppingBtn').addEventListener('click', () => {
+  const txt = buildShoppingListText(getActiveProject());
+  if (!txt) {
+    showToast('В смете нет позиций с типом «Материал»');
+    return;
+  }
+  copyTextSafe(txt, 'Список материалов скопирован для закупки!');
+});
+
+// --- Quick Template Loader ---
+document.getElementById('loadTemplateBtn').addEventListener('click', () => {
+  const tplId = document.getElementById('quickTemplateSelect').value;
+  const tpl = QUICK_TEMPLATES.find((t) => t.id === tplId);
+  if (!tpl) return;
+
+  const np = createEmptyProject(tpl.professionId);
+  np.title = tpl.title;
+  np.workDays = tpl.workDays;
+  np.sections = tpl.sections.map((s, si) => ({
+    id: `sec_${Date.now()}_${si}`,
+    name: s.name,
+    items: s.items.map((it, ii) => ({
+      id: `i_${Date.now()}_${si}_${ii}`,
+      ...it
+    }))
+  }));
+
+  projects.unshift(np);
+  activeId = np.id;
+  setActiveProjectId(activeId);
+  selectedProfessionId = tpl.professionId;
+  persistProjects();
+  renderProjectSelect();
+  renderProjectFields();
+  renderSections();
+  renderProfessions();
+  renderCatalog();
+  showToast(`Загружен шаблон: ${tpl.title}`);
+});
+
+// --- Price Scale Buttons (-10%, +10%, +20%) ---
+document.querySelectorAll('[data-price-scale]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const factor = Number(btn.dataset.priceScale);
+    const p = getActiveProject();
+    let count = 0;
+    p.sections.forEach((sec) => {
+      sec.items.forEach((it) => {
+        it.price = Math.max(10, Math.round((Number(it.price) * factor) / 10) * 10);
+        count++;
+      });
+    });
+    if (!count) return;
+    persistProjects();
+    renderSections();
+    showToast(`Цены в смете пересчитаны (${btn.textContent})`);
+  });
+});
+
+// --- Project Inputs Binding ---
+const fieldMap = [
+  ['projTitle', 'title', 'str'],
+  ['projNumber', 'number', 'str'],
+  ['projClientName', 'clientName', 'str'],
+  ['projClientPhone', 'clientPhone', 'str'],
+  ['projDate', 'date', 'str'],
+  ['projClientAddress', 'clientAddress', 'str'],
+  ['projWorkDays', 'workDays', 'num'],
+  ['projMarkup', 'markupPercent', 'num'],
+  ['projDiscount', 'discountPercent', 'num'],
+  ['projValidDays', 'validDays', 'num'],
+  ['projNotes', 'notes', 'str']
+];
+
+fieldMap.forEach(([elId, key, kind]) => {
+  document.getElementById(elId).addEventListener('input', (e) => {
+    const p = getActiveProject();
+    p[key] = kind === 'num' ? Number(e.target.value) || 0 : e.target.value;
+    persistProjects();
+    if (key === 'title' || key === 'number') renderProjectSelect();
+    if (key === 'markupPercent' || key === 'discountPercent') renderTotals();
+  });
+});
+
+// --- Project Switching & Creation ---
+document.getElementById('projectSelect').addEventListener('change', (e) => {
+  activeId = e.target.value;
+  setActiveProjectId(activeId);
+  renderProjectFields();
+  renderSections();
+});
+
+document.getElementById('newProjectBtn').addEventListener('click', () => {
+  if (!license.active && projects.length >= 3) {
+    showToast('В демо-версии можно хранить до 3 смет. Активируйте ключ для безлимита!');
+    openLicenseModal();
+    return;
+  }
+  const np = createEmptyProject(selectedProfessionId === '__custom__' ? 'remont' : selectedProfessionId);
+  projects.unshift(np);
+  activeId = np.id;
+  setActiveProjectId(activeId);
+  persistProjects();
+  renderProjectSelect();
+  renderProjectFields();
+  renderSections();
+  showToast('Создана новая смета');
+});
+
+document.getElementById('dupProjectBtn').addEventListener('click', () => {
+  const cur = getActiveProject();
+  const copy = JSON.parse(JSON.stringify(cur));
+  copy.id = 'proj_' + Date.now();
+  copy.title = (cur.title || 'Смета') + ' (копия)';
+  copy.number = cur.number + '-К';
+  projects.unshift(copy);
+  activeId = copy.id;
+  setActiveProjectId(activeId);
+  persistProjects();
+  renderProjectSelect();
+  renderProjectFields();
+  renderSections();
+  showToast('Смета скопирована');
+});
+
+document.getElementById('deleteProjectBtn').addEventListener('click', () => {
+  if (projects.length <= 1) {
+    showToast('Нельзя удалить последнюю смету');
+    return;
+  }
+  if (!confirm('Удалить текущую смету без возможности восстановления?')) return;
+  projects = projects.filter((p) => p.id !== activeId);
+  activeId = projects[0].id;
+  setActiveProjectId(activeId);
+  persistProjects();
+  renderProjectSelect();
+  renderProjectFields();
+  renderSections();
+  showToast('Смета удалена');
+});
+
+// --- Sections & Items Events ---
+document.getElementById('addSectionBtn').addEventListener('click', () => {
+  const p = getActiveProject();
+  p.sections.push({
+    id: 'sec_' + Date.now(),
+    name: `Раздел ${p.sections.length + 1}`,
+    items: []
+  });
+  persistProjects();
+  renderSections();
+});
+
+const sectionsContainer = document.getElementById('sectionsContainer');
+sectionsContainer.addEventListener('input', (e) => {
+  const p = getActiveProject();
+  if (e.target.dataset.secName) {
+    const sec = p.sections.find((s) => s.id === e.target.dataset.secName);
+    if (sec) {
+      sec.name = e.target.value;
+      persistProjects();
+      renderTargetSectionSelect();
+    }
+    return;
+  }
+
+  const { field, sec: secId, item: itemId } = e.target.dataset;
+  if (!field || !secId || !itemId) return;
+  const sec = p.sections.find((s) => s.id === secId);
+  const item = sec?.items.find((i) => i.id === itemId);
+  if (!item) return;
+
+  item[field] = field === 'qty' || field === 'price' ? Number(e.target.value) || 0 : e.target.value;
+  persistProjects();
+
+  const rowSumCell = sectionsContainer.querySelector(`[data-row-sum="${itemId}"]`);
+  if (rowSumCell) {
+    rowSumCell.textContent = formatMoney((Number(item.qty) || 0) * (Number(item.price) || 0));
+  }
+  const secCard = e.target.closest('.section-card');
+  if (secCard) {
+    const secSum = sec.items.reduce((acc, it) => acc + (Number(it.qty) || 0) * (Number(it.price) || 0), 0);
+    const subEl = secCard.querySelector('.section-subtotal');
+    if (subEl) subEl.textContent = formatMoney(secSum);
+  }
+  renderTotals();
+});
+
+sectionsContainer.addEventListener('click', (e) => {
+  const p = getActiveProject();
+
+  // Quantity stepper - / +
+  if (e.target.dataset.step) {
+    const delta = Number(e.target.dataset.step);
+    const sec = p.sections.find((s) => s.id === e.target.dataset.sec);
+    const item = sec?.items.find((i) => i.id === e.target.dataset.item);
+    if (item) {
+      item.qty = Math.max(0, Math.round(((Number(item.qty) || 0) + delta) * 100) / 100);
+      persistProjects();
+      renderSections();
+    }
+    return;
+  }
+
+  // Save item to "My Price"
+  if (e.target.dataset.saveFav) {
+    const sec = p.sections.find((s) => s.id === e.target.dataset.sec);
+    const item = sec?.items.find((i) => i.id === e.target.dataset.saveFav);
+    if (item) {
+      const exists = customItems.findIndex((c) => c.name.toLowerCase() === item.name.toLowerCase());
+      const entry = { name: item.name, unit: item.unit, price: item.price, type: item.type };
+      if (exists >= 0) customItems[exists] = entry;
+      else customItems.unshift(entry);
+      saveCustomItems(customItems);
+      renderProfessions();
+      if (selectedProfessionId === '__custom__') renderCatalog();
+      showToast(`Сохранено в «Мой прайс»: ${item.name.slice(0, 28)}`);
+    }
+    return;
+  }
+
+  const delSecId = e.target.dataset.delSec;
+  if (delSecId) {
+    if (p.sections.length <= 1) {
+      showToast('В смете должен остаться хотя бы один раздел');
+      return;
+    }
+    p.sections = p.sections.filter((s) => s.id !== delSecId);
+    persistProjects();
+    renderSections();
+    return;
+  }
+
+  const delItemId = e.target.dataset.delItem;
+  if (delItemId) {
+    const sec = p.sections.find((s) => s.id === e.target.dataset.sec);
+    if (sec) {
+      sec.items = sec.items.filter((i) => i.id !== delItemId);
+      persistProjects();
+      renderSections();
+    }
+    return;
+  }
+
+  const addCustomSecId = e.target.dataset.addCustom;
+  if (addCustomSecId) {
+    const sec = p.sections.find((s) => s.id === addCustomSecId);
+    if (sec) {
+      sec.items.push({
+        id: 'i_' + Date.now() + Math.floor(Math.random() * 100),
+        name: 'Новая позиция',
+        unit: 'шт',
+        qty: 1,
+        price: 1000,
+        type: 'work'
+      });
+      persistProjects();
+      renderSections();
+    }
+  }
+});
+
+// --- Catalog Events ---
+document.getElementById('profPills').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-prof]');
+  if (!btn) return;
+  const profId = btn.dataset.prof;
+  if (profId !== '__custom__') {
+    const prof = getProfessionById(profId);
+    if (prof.tier === 'PRO' && license.tier === 'BASE') {
+      showToast('Эта база профессий доступна на тарифе PRO');
+      openLicenseModal();
+      return;
+    }
+  }
+  selectedProfessionId = profId;
+  renderProfessions();
+  renderCatalog();
+});
+
+document.getElementById('catalogSearch').addEventListener('input', (e) => {
+  catalogQuery = e.target.value;
+  renderCatalog();
+});
+
+document.getElementById('catalogList').addEventListener('click', (e) => {
+  const delFav = e.target.closest('[data-del-fav]');
+  if (delFav) {
+    customItems.splice(Number(delFav.dataset.delFav), 1);
+    saveCustomItems(customItems);
+    renderProfessions();
+    renderCatalog();
+    showToast('Позиция удалена из личного прайса');
+    return;
+  }
+
+  const btn = e.target.closest('[data-add-cat]');
+  if (!btn) return;
+  const tpl = JSON.parse(decodeURIComponent(btn.dataset.addCat));
+  const p = getActiveProject();
+  const targetSecId = document.getElementById('targetSectionSelect').value;
+  const sec = p.sections.find((s) => s.id === targetSecId) || p.sections[0];
+  if (!sec) return;
+
+  sec.items.push({
+    id: 'i_' + Date.now() + Math.floor(Math.random() * 1000),
+    name: tpl.name,
+    unit: tpl.unit,
+    qty: 1,
+    price: tpl.price,
+    type: tpl.type || 'work'
+  });
+  persistProjects();
+  renderSections();
+  showToast(`Добавлено: ${tpl.name.slice(0, 32)}`);
+});
+
+// --- Print / Export PDF & Word ---
+function triggerPrint(panelId) {
+  renderPreviews();
+  document.querySelectorAll('.tab-panel').forEach((el) => el.classList.remove('print-target'));
+  document.getElementById(panelId).classList.add('print-target');
+  setTimeout(() => window.print(), 60);
+}
+
+document.getElementById('printPdfBtn').addEventListener('click', () => triggerPrint('tab-pdf'));
+document.getElementById('printContractBtn').addEventListener('click', () => triggerPrint('tab-contract'));
+
+document.getElementById('downloadDocBtn').addEventListener('click', () => {
+  if (!license.active) {
+    showToast('Скачивание в Word (.doc) доступно после активации ключа');
+    openLicenseModal();
+    return;
+  }
+  if (docMode === 'act') {
+    downloadActDoc(getActiveProject(), profile, license);
+    showToast('Акт сдачи-приёмки (.doc) скачан');
+  } else {
+    downloadContractDoc(getActiveProject(), profile, license);
+    showToast('Договор подряда (.doc) скачан');
+  }
+});
+
+// --- Profile Save & Logo ---
+document.getElementById('saveProfileBtn').addEventListener('click', () => {
+  profile = {
+    ...profile,
+    companyName: document.getElementById('profCompany').value.trim(),
+    subtitle: document.getElementById('profSubtitle').value.trim(),
+    phone: document.getElementById('profPhone').value.trim(),
+    email: document.getElementById('profEmail').value.trim(),
+    city: document.getElementById('profCity').value.trim(),
+    inn: document.getElementById('profInn').value.trim(),
+    ogrn: document.getElementById('profOgrn').value.trim(),
+    address: document.getElementById('profAddress').value.trim(),
+    bankDetails: document.getElementById('profBank').value.trim(),
+    warrantyMonths: Number(document.getElementById('profWarranty').value) || 12,
+    prepaymentPercent: Number(document.getElementById('profPrepay').value) || 0
+  };
+  saveProfile(profile);
+  showToast('Реквизиты сохранены');
+});
+
+document.getElementById('profLogoInput').addEventListener('change', (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    profile.logoDataUrl = reader.result;
+    saveProfile(profile);
+    showToast('Логотип загружен');
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById('clearLogoBtn').addEventListener('click', () => {
+  profile.logoDataUrl = '';
+  saveProfile(profile);
+  document.getElementById('profLogoInput').value = '';
+  showToast('Логотип удалён');
+});
+
+// --- Backup ---
+document.getElementById('exportBackupBtn').addEventListener('click', () => {
+  const blob = new Blob([exportBackupJson()], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `SmetaMaster_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('Резервная копия скачана');
+});
+
+document.getElementById('importBackupInput').addEventListener('change', (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      importBackupJson(reader.result);
+      profile = loadProfile();
+      projects = loadProjects();
+      customItems = loadCustomItems();
+      activeId = getActiveProjectId(projects);
+      initRender();
+      showToast('Данные успешно восстановлены!');
+    } catch (err) {
+      showToast('Ошибка: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+});
+
+// --- License Modal ---
+const modal = document.getElementById('licenseModal');
+function openLicenseModal() {
+  document.getElementById('licMessage').innerHTML = '';
+  if (license.active) {
+    document.getElementById('licOwnerInput').value = license.owner;
+    document.getElementById('licKeyInput').value = license.key;
+  }
+  modal.classList.add('open');
+}
+function closeLicenseModal() {
+  modal.classList.remove('open');
+}
+
+document.getElementById('licenseBadgeBtn').addEventListener('click', openLicenseModal);
+document.getElementById('pdfActivateHintBtn').addEventListener('click', openLicenseModal);
+document.getElementById('closeModalBtn').addEventListener('click', closeLicenseModal);
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) closeLicenseModal();
+});
+
+document.getElementById('activateBtn').addEventListener('click', () => {
+  const owner = document.getElementById('licOwnerInput').value;
+  const key = document.getElementById('licKeyInput').value;
+  const res = activateLicense(owner, key);
+  const msgEl = document.getElementById('licMessage');
+  if (!res.valid) {
+    msgEl.innerHTML = `<div class="alert-err">${res.reason}</div>`;
+    return;
+  }
+  license = res.license;
+  msgEl.innerHTML = `<div class="alert-ok">Лицензия ${license.tier} активирована для «${license.owner}»!</div>`;
+  renderLicenseUI();
+  renderProfessions();
+  renderPreviews();
+  setTimeout(closeLicenseModal, 900);
+});
+
+document.getElementById('deactivateBtn').addEventListener('click', () => {
+  clearLicense();
+  license = loadLicense();
+  document.getElementById('licKeyInput').value = '';
+  renderLicenseUI();
+  renderProfessions();
+  renderPreviews();
+  closeLicenseModal();
+  showToast('Лицензия сброшена');
+});
+
+// --- Initial Render ---
+function initRender() {
+  renderQuickTemplates();
+  renderLicenseUI();
+  renderProjectSelect();
+  renderProjectFields();
+  renderSections();
+  renderProfessions();
+  renderCatalog();
+  renderProfileForm();
+}
+
+initRender();
+
+})();
+</script>
+</body>
+</html>
